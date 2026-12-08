@@ -77,3 +77,12 @@
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     @view-transition { navigation: none; }
 }
+
+/* ── Notice above the Jobber request form (vendors / unrelated inquiries go to email) ── */
+.form-notice {
+    text-align: left; font-family: 'Inter', sans-serif; font-size: .8rem; line-height: 1.7; color: #8a8579;
+    background: rgba(201,169,110,.06); border: 1px solid rgba(201,169,110,.25); border-left: 3px solid #c9a96e;
+    padding: 14px 18px; margin: 0 0 16px;
+}
+.form-notice strong { display: block; color: #e8e4df; font-weight: 600; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.form-notice .fn-email { color: #c9a96e; font-weight: 600; user-select: all; white-space: nowrap; }
