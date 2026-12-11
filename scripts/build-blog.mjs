@@ -274,14 +274,14 @@ ${posts.map(p => `<item><title>${xml(p.title)}</title><link>${SITE}${p.url}</lin
 const servicesList = Object.entries(SERVICES).map(([u, n]) => `- [${n}](${SITE}/${u})`).join('\n');
 write('llms.txt', `# Bell & Hammer
 
-> Bell & Hammer is a licensed, bonded and insured residential general contractor based in Bremerton, Washington (WA L&I license ${LICENSE}), serving Kitsap County: Bremerton, Silverdale, Poulsbo, Port Orchard, Bainbridge Island and nearby communities. Commercial tenant-improvement work is offered in King and Snohomish County. Founded November 2024 by Bryce Bell and Trayton Shelton. Phone (360) 710-0409, email admin@bellnhammer.biz. Rated 5.0 on Google; BBB Accredited.
+> Bell & Hammer is a licensed, bonded and insured residential general contractor based in Bremerton, Washington (WA L&I license ${LICENSE}), serving Kitsap County: Bremerton, Silverdale, Poulsbo, Port Orchard, Bainbridge Island and nearby communities. Commercial tenant-improvement work is offered in Kitsap, King and Snohomish County. Founded November 2024 by Bryce Bell and Trayton Shelton. Phone (360) 710-0409, email admin@bellnhammer.biz. Rated 5.0 on Google; BBB Accredited.
 
 ## Key pages
 - [Home](${SITE}/): services overview, free estimates, cost estimator
 - [About](${SITE}/about.html): company story, founders, license and service area
 - [Reviews](${SITE}/reviews.html): client reviews
 - [Portfolio](${SITE}/portfolio.html): real project photos
-- [Commercial](${SITE}/commercial.html): tenant improvements in King & Snohomish County
+- [Commercial](${SITE}/commercial.html): tenant improvements in Kitsap, King & Snohomish County
 - [Equipment Rentals](${SITE}/rentals.html)
 - [Blog](${SITE}/blog.html)
 
