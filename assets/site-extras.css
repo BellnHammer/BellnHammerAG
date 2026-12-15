@@ -86,3 +86,41 @@
 }
 .form-notice strong { display: block; color: #e8e4df; font-weight: 600; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
 .form-notice .fn-email { color: #c9a96e; font-weight: 600; user-select: all; white-space: nowrap; }
+
+/* ── Footer motto + language switch ── */
+.bh-footer-extra {
+    max-width: 1100px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.03);
+}
+.bh-motto { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: .95rem; color: #4a4640; }
+.bh-lang {
+    background: transparent; border: 1px solid rgba(201,169,110,.45); color: #c9a96e; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 18px; transition: background .25s, color .25s;
+}
+.bh-lang:hover { background: #c9a96e; color: #0a0a0a; }
+@media (max-width: 600px) { .bh-footer-extra { justify-content: center; text-align: center; padding-bottom: 84px; } }
+
+/* Google Translate: keep its toolbar, tooltips and highlight out of the design */
+iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+font[style] { background: transparent !important; box-shadow: none !important; }
+
+/* Spanish labels run longer: collapse to the hamburger menu earlier while translated (Google adds .translated-ltr to <html>) */
+@media (max-width: 1500px) {
+    html.translated-ltr .nav-links, html.translated-ltr .nav-cta { display: none !important; }
+    html.translated-ltr .nav-toggle { display: block !important; }
+    html.translated-ltr .nav-links.open {
+        display: flex !important; flex-direction: column; align-items: flex-start; position: fixed; inset: 0;
+        background: rgba(10,10,10,.98); padding: 100px 32px 40px; gap: 20px !important; z-index: 55; overflow-y: auto;
+    }
+    html.translated-ltr .nav-links.open a { font-size: 1.1rem !important; color: #e8e4df; }
+    html.translated-ltr .dd-menu {
+        position: static; opacity: 1; visibility: visible; transform: none; display: none;
+        background: transparent; border: none; border-left: 2px solid #be7258; box-shadow: none; padding: 4px 0 4px 8px; margin-top: 12px;
+    }
+    html.translated-ltr .dd-menu::before { display: none; }
+    html.translated-ltr .has-dd.dd-open .dd-menu { display: block; }
+    html.translated-ltr .dd-menu li a { font-size: .9rem !important; padding: 8px 12px; color: #8a8579 !important; }
+}

@@ -123,7 +123,7 @@
         }
 
         /* ── Dust Particles ── */
-        .dust-canvas { position: absolute; top: 0; left: 0; width: 100%; z-index: 45; pointer-events: none; }
+        .dust-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
 
         /* ── Typography ── */
         h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
@@ -901,6 +901,10 @@
                     <p>Depends on scope, but we set realistic timelines upfront and stick to them. You'll have a clear schedule before any work begins.</p>
                 </details>
                 <details class="faq-item">
+                    <summary>Will you leave sawdust everywhere?</summary>
+                    <p>Only on this website. On real job sites we protect your floors, control the dust, and sweep up at the end of every day &mdash; you'll know we were there by the work, not the mess.</p>
+                </details>
+                <details class="faq-item">
                     <summary>What sets you apart from other contractors?</summary>
                     <p>Communication. We give you daily updates, honest timelines, and no surprises. You'll always know what's happening, what's next, and what it costs.</p>
                 </details>
@@ -985,125 +989,174 @@
 </footer>
 
 <script>
-// ── Sawdust Particles (stream only, no ambient) ──
+// ── Sawdust (thrown off the right edge when "Built on Communication & Craft" scrolls into view) ──
+// Three kinds of particle, like real saw output: fine dust that hangs in the air, flat flakes that
+// tumble and catch the light, and a few heavier chips that drop fast. Positions are page coordinates;
+// the canvas is a fixed, viewport-sized layer and the loop stops once everything has settled.
 const canvas = document.getElementById('dustCanvas');
 const ctx = canvas.getContext('2d');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let particles = [];
+let dpr = 1;
+let running = false;
+
+// Fir / pine / cedar shavings, light to dark
+const WOOD = [[238, 218, 176], [226, 200, 152], [214, 182, 130], [198, 162, 108], [182, 140, 88], [160, 116, 72], [172, 110, 76]];
+const MAX_PARTICLES = 1400;
+const rand = (a, b) => a + Math.random() * (b - a);
 
 function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = document.documentElement.scrollHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
 }
 
 class SawDust {
-    constructor() {
-        this.alive = true;
-        this.size = Math.random() * 2.5 + 0.5;
-        this.isSliver = Math.random() > 0.6;
-        if (this.isSliver) {
-            this.w = Math.random() * 4 + 1.5;
-            this.h = Math.random() * 1.2 + 0.3;
-        }
-        this.angle = Math.random() * Math.PI * 2;
-        this.spin = (Math.random() - 0.5) * 0.015;
-        this.vx = 0; this.vy = 0;
-        this.gravity = 0.01;
-        this.drag = 0.995;
-        this.opacity = 0;
-        this.maxOpacity = Math.random() * 0.4 + 0.1;
-        this.fadeSpeed = Math.random() * 0.004 + 0.002;
+    constructor(x, y, speedScale) {
+        const roll = Math.random();
+        this.kind = roll < 0.55 ? 'dust' : roll < 0.93 ? 'flake' : 'chip';
+        this.x = x; this.y = y;
+        const tone = WOOD[Math.floor(Math.random() * WOOD.length)];
+        const v = rand(0.9, 1.08); // per-particle variation so no two specks match
+        this.rgb = tone.map(c => Math.min(255, Math.round(c * v)));
         this.life = 0;
-        this.maxLife = Math.random() * 400 + 250;
-        this.x = 0; this.y = 0;
-        const t = ['205,170,110','180,130,80','160,110,60','140,100,55','220,200,160','190,114,88','170,140,90'];
-        this.color = t[Math.floor(Math.random() * t.length)];
+        this.tumble = rand(0, Math.PI * 2);
+        this.sway = rand(0, Math.PI * 2);
+        this.angle = rand(0, Math.PI * 2);
+        // Thrown leftward in a fan, a little upward bias like off a blade
+        const dir = Math.PI + rand(-0.38, 0.3);
+        let speed;
+        if (this.kind === 'dust') {
+            this.size = rand(0.35, 1.15);
+            this.alpha = rand(0.22, 0.5);
+            this.drag = rand(0.93, 0.955); this.dragX = rand(0.975, 0.985);
+            this.gravity = rand(0.002, 0.006);
+            this.terminal = rand(0.18, 0.4);
+            this.maxLife = rand(420, 820);
+            speed = rand(4, 11);
+        } else if (this.kind === 'flake') {
+            // Irregular, slightly elongated polygon
+            const r = rand(1.1, 3.1), stretch = rand(1.1, 1.9), n = 5 + Math.floor(Math.random() * 3);
+            this.pts = [];
+            for (let i = 0; i < n; i++) {
+                const a = (i / n) * Math.PI * 2 + rand(-0.25, 0.25), rr = r * rand(0.55, 1);
+                this.pts.push([Math.cos(a) * rr * stretch, Math.sin(a) * rr]);
+            }
+            this.alpha = rand(0.7, 0.95);
+            this.drag = rand(0.958, 0.972); this.dragX = rand(0.986, 0.991);
+            this.gravity = rand(0.022, 0.034);
+            this.terminal = rand(0.75, 1.35);
+            this.tumbleSpeed = rand(0.05, 0.16);
+            this.spin = rand(-0.04, 0.04);
+            this.maxLife = rand(380, 620);
+            speed = rand(3.5, 9);
+        } else {
+            this.w = rand(4, 8.5); this.h = rand(0.9, 1.8);
+            this.alpha = rand(0.85, 1);
+            this.drag = rand(0.972, 0.982); this.dragX = rand(0.988, 0.993);
+            this.gravity = rand(0.05, 0.07);
+            this.terminal = rand(1.8, 2.6);
+            this.tumbleSpeed = rand(0.03, 0.08);
+            this.spin = rand(-0.06, 0.06);
+            this.maxLife = rand(300, 480);
+            speed = rand(3, 7);
+        }
+        speed *= speedScale;
+        this.vx = Math.cos(dir) * speed;
+        this.vy = Math.sin(dir) * speed;
     }
     update() {
-        if (!this.alive) return;
+        this.life++;
+        this.vx *= this.dragX;
+        this.vy = Math.min(this.terminal, this.vy * this.drag + this.gravity);
+        if (this.kind === 'dust') {
+            // Brownian drift: fine dust wanders instead of falling straight
+            this.vx += rand(-0.03, 0.03);
+            this.vy += rand(-0.012, 0.012);
+        } else {
+            // Flat pieces side-slip as they fall, like a leaf
+            this.sway += 0.045;
+            this.vx += Math.sin(this.sway) * (this.kind === 'flake' ? 0.03 : 0.012);
+            this.tumble += this.tumbleSpeed;
+            this.angle += this.spin;
+        }
         this.x += this.vx;
         this.y += this.vy;
-        this.vy += this.gravity;
-        this.vx *= this.drag;
-        this.vy *= this.drag;
-        this.angle += this.spin;
-        this.life++;
-        // Fade in quickly
-        if (this.life < 20) {
-            this.opacity = Math.min(this.maxOpacity, this.opacity + this.fadeSpeed * 3);
-        }
-        // Fade out in last 30%
-        if (this.life > this.maxLife * 0.7) {
-            this.opacity -= this.fadeSpeed * 0.8;
-        }
-        if (this.opacity <= 0 || this.life > this.maxLife) { this.alive = false; }
     }
-    draw() {
-        if (!this.alive || this.opacity <= 0) return;
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.angle);
-        ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
-        if (this.isSliver) {
-            ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
-        } else {
+    opacity() {
+        const fadeIn = Math.min(1, this.life / 8);
+        const left = this.maxLife - this.life;
+        const fadeOut = left < 120 ? Math.max(0, left / 120) : 1;
+        return this.alpha * fadeIn * fadeOut;
+    }
+    draw(scrollY) {
+        const o = this.opacity();
+        if (o <= 0.01) return;
+        const sy = this.y - scrollY;
+        if (sy < -20 || sy > window.innerHeight + 20) return;
+        if (this.kind === 'dust') {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.fillStyle = `rgba(${this.rgb[0]},${this.rgb[1]},${this.rgb[2]},${o})`;
+            ctx.fillRect(this.x - this.size / 2, sy - this.size / 2, this.size, this.size);
+            return;
+        }
+        // Tumbling: squash one axis by cos(tumble) and shade by how squarely the face meets the light
+        const face = Math.cos(this.tumble);
+        const sx = Math.max(0.12, Math.abs(face));
+        const shade = 0.62 + 0.38 * Math.abs(face) + (face > 0.85 ? 0.08 : 0);
+        const c = Math.cos(this.angle), s = Math.sin(this.angle);
+        ctx.setTransform(dpr * c * sx, dpr * s * sx, -dpr * s, dpr * c, dpr * this.x, dpr * sy);
+        ctx.fillStyle = `rgba(${Math.min(255, this.rgb[0] * shade) | 0},${Math.min(255, this.rgb[1] * shade) | 0},${Math.min(255, this.rgb[2] * shade) | 0},${o})`;
+        if (this.kind === 'flake') {
             ctx.beginPath();
-            ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+            ctx.moveTo(this.pts[0][0], this.pts[0][1]);
+            for (let i = 1; i < this.pts.length; i++) ctx.lineTo(this.pts[i][0], this.pts[i][1]);
+            ctx.closePath();
             ctx.fill();
+        } else {
+            ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
         }
-        ctx.restore();
     }
 }
 
-function init() { particles = []; }
-function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    updateStream();
-    particles.forEach(p => { p.update(); p.draw(); });
-    // Remove dead particles, never reset them
-    particles = particles.filter(p => p.alive);
-    requestAnimationFrame(animate);
-}
-
-// Sawdust stream — right to left across "Built on Communication & Craft"
-const aboutSection = document.getElementById('about');
-let aboutBurstFired = false;
-let streamActive = false;
-let streamOriginY = 0;
-let streamFrames = 0;
-let streamMaxFrames = 180;
+// Stream: comes in pulses, like a blade making several passes, then tapers off
+let streamActive = false, streamOriginY = 0, streamFrames = 0;
+const STREAM_FRAMES = 170;
 
 function startStream(yOnPage) {
+    if (reduceMotion) return;
     streamActive = true;
     streamOriginY = yOnPage;
     streamFrames = 0;
+    if (!running) { running = true; requestAnimationFrame(animate); }
 }
 
 function updateStream() {
     if (!streamActive) return;
     streamFrames++;
-    let spawnRate;
-    if (streamFrames < 30) spawnRate = 15;
-    else if (streamFrames < 60) spawnRate = 10;
-    else if (streamFrames < 120) spawnRate = 5;
-    else spawnRate = 2;
-
-    for (let i = 0; i < spawnRate; i++) {
-        const p = new SawDust();
-        p.x = canvas.width + 2;
-        p.y = streamOriginY + (Math.random() - 0.5) * 20;
-        const angle = Math.PI + (Math.random() - 0.5) * 0.6;
-        const speed = Math.random() * 3.5 + 2;
-        p.vx = Math.cos(angle) * speed;
-        p.vy = Math.sin(angle) * speed + (Math.random() - 0.3) * 0.4;
-        p.gravity = Math.random() * 0.012 + 0.005;
-        p.drag = 0.994;
-        p.opacity = p.maxOpacity * 0.9;
-        p.maxLife = Math.random() * 400 + 300;
-        particles.push(p);
+    const taper = streamFrames < 30 ? 1 : streamFrames < 70 ? 0.7 : streamFrames < 120 ? 0.4 : 0.15;
+    const pulse = 0.55 + 0.45 * Math.max(0, Math.sin(streamFrames * 0.22));
+    const count = Math.round(16 * taper * pulse);
+    const x = window.innerWidth + 2;
+    for (let i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
+        particles.push(new SawDust(x, streamOriginY + rand(-12, 12), rand(0.85, 1.15) * (0.75 + 0.25 * taper)));
     }
-    if (streamFrames >= streamMaxFrames) streamActive = false;
+    if (streamFrames >= STREAM_FRAMES) streamActive = false;
 }
 
+function animate() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    updateStream();
+    const scrollY = window.scrollY;
+    for (const p of particles) { p.update(); p.draw(scrollY); }
+    particles = particles.filter(p => p.life < p.maxLife && p.x > -40);
+    if (particles.length || streamActive) requestAnimationFrame(animate);
+    else { running = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+
+const aboutSection = document.getElementById('about');
+let aboutBurstFired = false;
 const aboutObs = new IntersectionObserver(entries => {
     entries.forEach(e => {
         if (e.isIntersecting && !aboutBurstFired) {
@@ -1120,8 +1173,7 @@ const aboutObs = new IntersectionObserver(entries => {
 aboutObs.observe(aboutSection);
 
 window.addEventListener('resize', resize);
-new ResizeObserver(resize).observe(document.body);
-resize(); init(); animate();
+resize();
 
 // ── Nav ──
 const nav = document.getElementById('nav');
