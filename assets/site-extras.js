@@ -24,7 +24,91 @@
             update();
         }
         footerExtras();
+        tapeMeasure();
+        chalkLines();
+        levelBubbles();
         if (isSpanish()) loadTranslator();
+    }
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Tape-measure reading bar: pulls out across the top as you scroll ──
+    function tapeMeasure() {
+        if (document.querySelector('.bh-tape')) return;
+        var tape = document.createElement('div');
+        tape.className = 'bh-tape';
+        tape.setAttribute('aria-hidden', 'true');
+        tape.innerHTML = '<div class="bh-tape-blade"></div>';
+        document.body.appendChild(tape);
+        var blade = tape.firstChild, queued = false;
+        function update() {
+            queued = false;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            blade.style.width = (p * 100) + '%';
+            tape.classList.toggle('out', p > 0.005);
+        }
+        function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        update();
+    }
+
+    // ── Chalk-line snap at the top of each section that follows another ──
+    function chalkLines() {
+        var sections = Array.prototype.filter.call(document.querySelectorAll('section.section'), function (s) {
+            var prev = s.previousElementSibling;
+            return prev && prev.matches('section.section');
+        });
+        if (!sections.length) return;
+        var lines = sections.map(function (s) {
+            var line = document.createElement('div');
+            line.className = 'bh-chalk';
+            line.setAttribute('aria-hidden', 'true');
+            var dust = '';
+            for (var i = 0; i < 26; i++) {
+                var x = (Math.random() * 100).toFixed(1);
+                var dx = ((Math.random() - 0.5) * 24).toFixed(1);
+                var dy = (-6 - Math.random() * 16).toFixed(1);
+                var size = (1 + Math.random() * 2).toFixed(1);
+                var delay = (0.32 + Math.random() * 0.12).toFixed(2);
+                dust += '<i style="left:' + x + '%;width:' + size + 'px;height:' + size + 'px;--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:' + delay + 's"></i>';
+            }
+            line.innerHTML = '<span class="bh-chalk-line"></span>' + dust;
+            s.insertBefore(line, s.firstChild);
+            return line;
+        });
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            lines.forEach(function (l) { l.classList.add('snapped', 'still'); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('snapped');
+                io.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -18% 0px' });
+        lines.forEach(function (l) { io.observe(l); });
+    }
+
+    // ── Level vial on service cards: bubble settles to center on hover (or on scroll for touch screens) ──
+    function levelBubbles() {
+        var cards = document.querySelectorAll('.service-card');
+        if (!cards.length) return;
+        cards.forEach(function (c) {
+            if (c.querySelector('.bh-level')) return;
+            var v = document.createElement('span');
+            v.className = 'bh-level';
+            v.setAttribute('aria-hidden', 'true');
+            v.innerHTML = '<span class="bh-level-bubble"></span>';
+            c.appendChild(v);
+        });
+        if (window.matchMedia('(hover: hover)').matches || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { e.target.classList.toggle('bh-leveled', e.isIntersecting); });
+        }, { rootMargin: '-35% 0px -35% 0px' });
+        cards.forEach(function (c) { io.observe(c); });
     }
 
     // ── Español: Google's page translator, remembered across pages by its own googtrans cookie ──
