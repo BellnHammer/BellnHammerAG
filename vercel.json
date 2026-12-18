@@ -132,6 +132,11 @@
       "permanent": true
     },
     {
+      "source": "/services/hauling-dump-runs.html",
+      "destination": "/demo-and-hauling.html",
+      "permanent": true
+    },
+    {
       "source": "/stingray",
       "destination": "/calculator?utm_source=google&utm_medium=cpc&utm_campaign=operation-stingray",
       "permanent": false
