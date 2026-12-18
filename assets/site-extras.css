@@ -172,3 +172,20 @@ font[style] { background: transparent !important; box-shadow: none !important; }
 .service-card:hover .bh-level, .service-card.bh-leveled .bh-level { border-color: rgba(201,169,110,.6); }
 .service-card:hover .bh-level-bubble, .service-card.bh-leveled .bh-level-bubble { left: calc(50% - 6px); box-shadow: 0 0 6px rgba(201,169,110,.5); }
 @media (prefers-reduced-motion: reduce) { .bh-level-bubble, .bh-tape-blade { transition: none; } }
+
+/* ── Jobber form wrapper: loading state, fallback link, next steps ── */
+.bh-jobber { position: relative; min-height: 220px; }
+.bh-jobber iframe { position: relative; z-index: 1; }
+.bh-jobber-loading { position: absolute; top: 0; left: 0; right: 0; height: 220px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: #8a8579; font-size: .85rem; letter-spacing: .5px; z-index: 0; transition: opacity .3s ease; }
+.bh-jobber.loaded .bh-jobber-loading { opacity: 0; visibility: hidden; }
+.bh-jobber-spin { width: 18px; height: 18px; border: 2px solid rgba(201,169,110,.25); border-top-color: #c9a96e; border-radius: 50%; animation: bhSpin .9s linear infinite; }
+@keyframes bhSpin { to { transform: rotate(360deg); } }
+.bh-form-after { margin-top: 14px; font-size: .85rem; color: #8a8579; line-height: 1.7; }
+.bh-form-fallback { margin: 0 0 18px; }
+.bh-form-after a { color: #be7258; border-bottom: 1px solid rgba(190,114,88,.4); }
+.bh-next { border: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.02); padding: 20px 24px; }
+.bh-next-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: 1px; color: #e8e4df; margin-bottom: 8px; }
+.bh-next ol { margin: 0; padding-left: 20px; }
+.bh-next li { margin: 4px 0; }
+.bh-next strong { color: #e8e4df; font-weight: 500; }

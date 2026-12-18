@@ -61,7 +61,7 @@
             '</div></div>' +
             '<div class="pl-out"><span>Ballpark Range</span><strong id="plOut">\u2014</strong><small id="plPer"></small></div>' +
             '<p class="pl-note">Ballpark only &mdash; we can&rsquo;t see behind your walls from here. Based on typical Kitsap County projects; actual pricing depends on site conditions, materials, structural work and permits. Every Bell &amp; Hammer estimate is free and written.</p>' +
-            '<a href="#quote-form" class="btn btn-rust pl-cta">Get My Exact Quote</a></div>'));
+            '<a href="#quote-form" class="btn btn-rust pl-cta">Request a Detailed Estimate</a></div>'));
         var type = est.querySelector('#plType'), size = est.querySelector('#plSize'), range = est.querySelector('#plRange'),
             unit = est.querySelector('#plUnit'), out = est.querySelector('#plOut'), per = est.querySelector('#plPer'), tier = 1;
         var calc = function () {

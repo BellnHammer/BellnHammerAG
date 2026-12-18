@@ -24,13 +24,43 @@
             update();
         }
         footerExtras();
+        jobberForms();
         tapeMeasure();
         chalkLines();
         levelBubbles();
         if (isSpanish()) loadTranslator();
     }
 
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ── Jobber request forms: loading message, direct-link fallback, and what happens next ──
+    function jobberForms() {
+        document.querySelectorAll('iframe[src*="getjobber.com"]').forEach(function (frame) {
+            if (frame.dataset.bhWrapped) return;
+            frame.dataset.bhWrapped = '1';
+            var direct = frame.src.replace('/embedded_new', '/new');
+            var box = document.createElement('div');
+            box.className = 'bh-jobber';
+            frame.parentNode.insertBefore(box, frame);
+            box.appendChild(frame);
+            var loading = document.createElement('div');
+            loading.className = 'bh-jobber-loading';
+            loading.setAttribute('role', 'status');
+            loading.innerHTML = '<span class="bh-jobber-spin" aria-hidden="true"></span>Loading the request form&hellip;';
+            box.appendChild(loading);
+            frame.addEventListener('load', function () { box.classList.add('loaded'); });
+            var after = document.createElement('div');
+            after.className = 'bh-form-after';
+            after.innerHTML =
+                '<p class="bh-form-fallback">Form not loading? <a href="' + direct + '" target="_blank" rel="noopener">Open it in a new tab</a> or call <a href="tel:3607100409">(360) 710-0409</a>.</p>' +
+                (/rentals/.test(location.pathname) ? '' : '<div class="bh-next"><div class="bh-next-title">What happens next</div><ol>' +
+                '<li><strong>We review your request</strong> and reach out to talk through the project.</li>' +
+                '<li><strong>We schedule a site visit</strong> if the project needs one, so nothing is priced blind.</li>' +
+                '<li><strong>You get a written estimate</strong> with the scope spelled out. No obligation.</li>' +
+                '</ol></div>');
+            box.parentNode.insertBefore(after, box.nextSibling);
+        });
+    }
+
+    var reduceMotion =window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ── Tape-measure reading bar: pulls out across the top as you scroll ──
     function tapeMeasure() {
