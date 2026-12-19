@@ -1,4 +1,4 @@
-// "House of Possibilities" — controller.
+// "House of Possibilities": controller.
 // Owns scroll progress, chapter UI, labels and fallbacks. The 3D scene (scene.js) and the
 // timeline (story.js) are loaded only when this device gets the 3D version.
 const hh = document.getElementById('hh');
@@ -44,6 +44,9 @@ async function init() {
     });
 
     let target = 0, shown = 0, raf = 0, onScreen = true, chapter = -1, frames = 0, slow = 0, firstDrawn = false, alive = true;
+    // pointer parallax (desktop mouse/trackpad only) and adaptive resolution
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let ptx = 0, pty = 0, psx = 0, psy = 0, quality = 1, slowRun = 0, fastRun = 0, lastDusk = -1;
 
     const total = () => Math.max(1, hh.offsetHeight - innerHeight);
     const progress = () => Math.min(1, Math.max(0, -hh.getBoundingClientRect().top / total()));
@@ -71,8 +74,10 @@ async function init() {
         if (!alive) return;
         const t0 = performance.now();
         const s = story.stateAt(shown);
+        scene.setPointer(psx, psy);
         scene.setState(s);
         scene.render();
+        if (Math.abs(s.dusk - lastDusk) > 0.002) { lastDusk = s.dusk; hh.style.setProperty('--hh-dusk', s.dusk.toFixed(3)); }
         setChapter(s.chapter);
         bar.style.transform = `scaleX(${s.p})`;
         const set = LABELS[s.chapter], op = set ? s.labels[s.chapter - 1] : 0;
@@ -92,10 +97,22 @@ async function init() {
         raf = 0;
         const dt = last ? Math.min(250, now - last) : 16; last = now;
         const d = target - shown;
-        // time-based easing (about 0.15 s to settle), so it feels the same at any frame rate
-        shown = Math.abs(d) < 0.0004 || reduce.matches ? target : shown + d * (1 - Math.exp(-dt / 110));
+        // time-based easing (about 0.1 s to settle), so it feels the same at any frame rate and
+        // keeps up with fast two-finger trackpad scrolling instead of trailing behind it
+        const k = 1 - Math.exp(-dt / 70);
+        shown = Math.abs(d) < 0.0003 || reduce.matches ? target : shown + d * k;
+        const ex = ptx - psx, ey = pty - psy, kp = 1 - Math.exp(-dt / 220);
+        if (Math.abs(ex) + Math.abs(ey) < 0.002) { psx = ptx; psy = pty; } else { psx += ex * kp; psy += ey * kp; }
         draw();
-        if (shown !== target) kick(); else last = 0;
+        adapt(dt);
+        if (shown !== target || psx !== ptx || psy !== pty) kick(); else last = 0;
+    }
+    // Adaptive resolution: if frames are consistently slow while animating, render fewer pixels
+    function adapt(dt) {
+        if (dt >= 250) return;
+        if (dt > 26) { slowRun++; fastRun = 0; } else if (dt < 14) { fastRun++; slowRun = 0; } else { slowRun = Math.max(0, slowRun - 1); }
+        if (slowRun > 18 && quality > 0.6) { quality = Math.max(0.6, quality - 0.15); slowRun = 0; if (scene.setQuality(quality)) draw(); }
+        else if (fastRun > 120 && quality < 1) { quality = Math.min(1, quality + 0.1); fastRun = 0; scene.setQuality(quality); }
     }
     function kick() { if (!raf && onScreen && !document.hidden && alive) raf = requestAnimationFrame(frame); }
     const onScroll = () => { target = progress(); kick(); };
@@ -116,6 +133,12 @@ async function init() {
     io.observe(hh);
     const onVis = () => { if (!document.hidden) kick(); };
     const onMotion = () => { if (reduce.matches) { teardown(); goStatic('reduced motion turned on'); } };
+    const onPointer = e => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        ptx = (e.clientX / innerWidth - 0.5) * 2; pty = (e.clientY / innerHeight - 0.5) * 2; kick();
+    };
+    const onLeave = () => { ptx = pty = 0; kick(); };
+    if (finePointer && !reduce.matches) { stage.addEventListener('pointermove', onPointer, { passive: true }); stage.addEventListener('pointerleave', onLeave); }
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVis);
@@ -127,6 +150,9 @@ async function init() {
         alive = false;
         if (raf) cancelAnimationFrame(raf);
         removeEventListener('scroll', onScroll);
+        stage.removeEventListener('pointermove', onPointer);
+        stage.removeEventListener('pointerleave', onLeave);
+        hh.style.removeProperty('--hh-dusk');
         removeEventListener('resize', resize);
         document.removeEventListener('visibilitychange', onVis);
         reduce.removeEventListener('change', onMotion);

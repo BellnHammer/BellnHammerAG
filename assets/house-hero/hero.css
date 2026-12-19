@@ -1,10 +1,18 @@
-/* "House of Possibilities" — experimental hero (preview only). Scoped to .hh; uses the site's brand variables. */
+/* "House of Possibilities": experimental hero (preview only). Scoped to .hh; uses the site's brand variables. */
 .hh { position: relative; background: radial-gradient(ellipse 62% 70% at 66% 56%, #27221d 0%, #141210 52%, #0a0a0a 100%); color: var(--cream); }
 .hh[data-mode="loading"], .hh[data-mode="3d"] { height: 300vh; }
 .hh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
 /* Visual layer: poster first, canvas fades in once the first frame is drawn */
 .hh-visual { position: absolute; inset: 0; }
+/* dusk sky for the final chapter (driven by --hh-dusk from hero.js), sits behind the canvas */
+.hh-visual::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--hh-dusk, 0);
+    background: radial-gradient(ellipse 60% 55% at 62% 62%, rgba(214,128,78,.28) 0%, rgba(214,128,78,0) 60%),
+                radial-gradient(ellipse 85% 80% at 64% 30%, #27304a 0%, #161a2a 55%, #0a0a0f 100%); }
+/* Performance while the 3D hero runs: a blurred, see-through nav and the page grain overlay sit on top of a
+   canvas that redraws every frame, which forces the browser to re-blur and re-composite on every scroll step. */
+body:has(.hh[data-mode="3d"]) .nav, body:has(.hh[data-mode="3d"]) .nav.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,10,10,.97); }
+body:has(.hh[data-mode="3d"])::after { display: none; }
 .hh-poster, .hh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hh-poster { object-fit: cover; object-position: 64% 50%; transition: opacity .8s ease; }
 .hh-canvas { opacity: 0; transition: opacity .8s ease; outline: none; }

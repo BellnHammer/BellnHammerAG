@@ -58,19 +58,24 @@ export function stateAt(p) {
         chapter: chapterAt(p),
         camera: camera(p),
         intro: 1 - ramp(p, 0.0, 0.05),                    // very small settle at the start
-        // Chapter 2 — exterior
-        roofLift: win(p, 0.16, 0.22, 0.30, 0.36),           // roof rises ~1 m, then returns
-        sidingOffset: win(p, 0.18, 0.23, 0.30, 0.35),       // one siding section steps out
+        // Chapter 2: exterior
+        roofLift: win(p, 0.16, 0.24, 0.29, 0.355),          // roof layers separate: metal, underlayment, sheathing
+        sidingOffset: win(p, 0.17, 0.26, 0.29, 0.35),       // siding boards peel off one by one
         frames: win(p, 0.16, 0.21, 0.31, 0.36),             // window + door frames warm to copper
-        // Chapter 3 — interior
-        cutaway: win(p, 0.35, 0.42, 0.55, 0.62),            // front wall panels slide and fade
-        cabinets: win(p, 0.41, 0.45, 0.53, 0.57),           // kitchen + bath highlight
-        floorFinish: 1 - win(p, 0.36, 0.39, 0.43, 0.50),    // finished floor lays back over subfloor
-        paint: 1 - win(p, 0.36, 0.39, 0.45, 0.52),          // wall goes from drywall to paint
-        // Chapter 4 — expand
+        // Chapter 3: interior. While the wall is still closed the rooms reset to bare subfloor,
+        // then the wall opens and the floor, fixtures and paint go in, beat by beat.
+        cutaway: win(p, 0.355, 0.42, 0.56, 0.62),           // front wall panels slide and fade
+        floorFinish: 1 - win(p, 0.33, 0.35, 0.405, 0.47),   // plank rows laid across the kitchen
+        furnish: 1 - win(p, 0.33, 0.35, 0.44, 0.535),       // cabinets, counters, fixtures build in
+        paint: 1 - win(p, 0.33, 0.35, 0.47, 0.52),          // wall goes from drywall to paint
+        cabinets: win(p, 0.50, 0.53, 0.56, 0.59),           // brief warm highlight once it is all in
+        // Chapter 4: expand
         addition: win(p, 0.60, 0.65, 0.68, 0.75),           // addition steps out, then settles in
         expandGlow: win(p, 0.61, 0.65, 0.75, 0.80),         // addition + deck highlight
-        framing: win(p, 0.64, 0.68, 0.74, 0.78),            // one wall section shows its framing
+        framing: win(p, 0.63, 0.69, 0.73, 0.78),            // one wall section shows siding, sheathing, studs
+        deckBuild: 1 - win(p, 0.575, 0.60, 0.635, 0.74),    // deck boards laid one by one over the joists
+        // Chapter 5: the finished home at dusk
+        dusk: ramp(p, 0.83, 0.96),
         labels: [
             win(p, 0.19, 0.22, 0.31, 0.34),
             win(p, 0.43, 0.46, 0.54, 0.57),
