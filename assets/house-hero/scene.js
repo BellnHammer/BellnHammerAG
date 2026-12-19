@@ -686,6 +686,7 @@ export function createScene(canvas, opts = {}) {
         addition: new THREE.Vector3(7.2, Y0 + AH + .5, 0),
         deck: new THREE.Vector3(-7.2, Y0 + 1.2, -1.2),
         framing: new THREE.Vector3(8.5, Y0 + 1.6, 2.0),
+        studs: new THREE.Vector3(1.2, Ymid + 0.9, 4.1),   // bare stud wall on the opening view
     };
     const anchorBase = Object.fromEntries(Object.entries(anchors).map(([k, v]) => [k, v.clone()]));
 

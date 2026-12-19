@@ -6,7 +6,7 @@ const FORCE = /[?&]hh=3d\b/.test(location.search);   // review switch: keep 3D e
 if (hh) init();
 
 const LABELS = [
-    null,
+    [['studs', 'Framing']],
     [['roof', 'Roofing'], ['siding', 'Siding'], ['windows', 'Windows & doors']],
     [['kitchen', 'Kitchen'], ['bath', 'Bathroom'], ['floor', 'Flooring & paint']],
     [['addition', 'Addition'], ['deck', 'Deck'], ['framing', 'Repairs']],
@@ -80,7 +80,7 @@ async function init() {
         if (Math.abs(s.dusk - lastDusk) > 0.002) { lastDusk = s.dusk; hh.style.setProperty('--hh-dusk', s.dusk.toFixed(3)); }
         setChapter(s.chapter);
         bar.style.transform = `scaleX(${s.p})`;
-        const set = LABELS[s.chapter], op = set ? s.labels[s.chapter - 1] : 0;
+        const set = LABELS[s.chapter], op = set ? s.labels[s.chapter] : 0;
         labelEls.forEach((el, k) => {
             if (!set || !set[k] || op < 0.01) { el.style.opacity = 0; return; }
             const pt = scene.project(set[k][0]);

@@ -78,6 +78,7 @@ export function stateAt(p) {
         // Chapter 5: the finished home at dusk
         dusk: ramp(p, 0.83, 0.96),
         labels: [
+            1 - ramp(p, 0.035, 0.075),                     // "Framing" while the bare studs are showing
             win(p, 0.19, 0.22, 0.31, 0.34),
             win(p, 0.43, 0.46, 0.54, 0.57),
             win(p, 0.65, 0.68, 0.75, 0.78),
