@@ -1,20 +1,19 @@
 // Project planner: ballpark cost estimator + timeline visualizer. Renders into #estimator and #timeline.
 (function () {
-    // Remodel rates per sq ft: Standard $70-150, Mid-Range $150-250, Premium $500-800 (shared by every remodel type)
-    var REMODEL = [[70, 150], [150, 250], [500, 800]];
-
-    // [low, high] dollars per unit for Standard / Mid-Range / Premium finishes - Kitsap County ballparks
+    // [low, high] dollars per unit for Standard / Mid-Range / Premium finishes.
+    // Set deliberately toward the LOW end of typical Kitsap County pricing (owner's call, Dec 2026):
+    // the calculator is a starting point, and the written estimate after a site visit sets the real price.
     var COST = {
-        bath:     { label: 'Bathroom Remodel', unit: 'sq ft of bathroom', size: 50, min: 20, max: 200, tiers: REMODEL },
-        kitchen:  { label: 'Kitchen Remodel', unit: 'sq ft of kitchen', size: 150, min: 60, max: 500, tiers: REMODEL },
-        addition: { label: 'Home Addition / ADU', unit: 'sq ft of new space', size: 400, min: 100, max: 1500, tiers: [[250, 325], [325, 425], [425, 600]] },
-        deck:     { label: 'Deck', unit: 'sq ft of deck', size: 300, min: 50, max: 1500, tiers: [[45, 60], [60, 85], [85, 120]] },
-        fence:    { label: 'Fence', unit: 'linear ft of fence', size: 150, min: 20, max: 1500, tiers: [[35, 50], [50, 70], [70, 100]] },
-        roof:     { label: 'Roof Replacement', unit: 'sq ft of roof', size: 2000, min: 500, max: 6000, tiers: [[6, 9], [9, 12], [14, 20]] },
-        siding:   { label: 'Siding', unit: 'sq ft of wall', size: 1800, min: 300, max: 6000, tiers: [[8, 12], [12, 18], [18, 28]] },
-        flooring: { label: 'Flooring', unit: 'sq ft of floor', size: 500, min: 50, max: 4000, tiers: [[6, 9], [9, 14], [14, 24]] },
-        paint:    { label: 'Interior Paint', unit: 'sq ft of floor area', size: 1200, min: 100, max: 5000, tiers: [[3, 5], [5, 7], [7, 10]] },
-        windows:  { label: 'Window Replacement', unit: 'windows', size: 8, min: 1, max: 40, tiers: [[700, 1000], [1000, 1500], [1500, 2500]] }
+        bath:     { label: 'Bathroom Remodel', unit: 'sq ft of bathroom', size: 50, min: 20, max: 200, tiers: [[200, 300], [300, 425], [425, 600]] },
+        kitchen:  { label: 'Kitchen Remodel', unit: 'sq ft of kitchen', size: 150, min: 60, max: 500, tiers: [[100, 150], [150, 225], [225, 350]] },
+        addition: { label: 'Home Addition / ADU', unit: 'sq ft of new space', size: 400, min: 100, max: 1500, tiers: [[200, 275], [275, 350], [350, 475]] },
+        deck:     { label: 'Deck', unit: 'sq ft of deck', size: 300, min: 50, max: 1500, tiers: [[30, 40], [40, 55], [55, 80]] },
+        fence:    { label: 'Fence', unit: 'linear ft of fence', size: 150, min: 20, max: 1500, tiers: [[25, 35], [35, 50], [50, 70]] },
+        roof:     { label: 'Roof Replacement', unit: 'sq ft of roof', size: 2000, min: 500, max: 6000, tiers: [[5, 7], [7, 10], [10, 15]] },
+        siding:   { label: 'Siding', unit: 'sq ft of wall', size: 1800, min: 300, max: 6000, tiers: [[7, 10], [10, 15], [15, 22]] },
+        flooring: { label: 'Flooring', unit: 'sq ft of floor', size: 500, min: 50, max: 4000, tiers: [[5, 8], [8, 12], [12, 18]] },
+        paint:    { label: 'Interior Paint', unit: 'sq ft of floor area', size: 1200, min: 100, max: 5000, tiers: [[2.5, 4], [4, 5.5], [5.5, 8]] },
+        windows:  { label: 'Window Replacement', unit: 'windows', size: 8, min: 1, max: 40, tiers: [[600, 900], [900, 1300], [1300, 2000]] }
     };
     var TIERS = ['Standard', 'Mid-Range', 'Premium'];
 
@@ -59,8 +58,8 @@
             '<div class="pl-field"><span>Finish Level</span><div class="pl-tiers" role="radiogroup">' +
             TIERS.map(function (t, i) { return '<button type="button" role="radio" data-t="' + i + '"' + (i === 1 ? ' class="on" aria-checked="true"' : ' aria-checked="false"') + '>' + t + '</button>'; }).join('') +
             '</div></div>' +
-            '<div class="pl-out"><span>Ballpark Range</span><strong id="plOut">\u2014</strong><small id="plPer"></small></div>' +
-            '<p class="pl-note">Ballpark only &mdash; we can&rsquo;t see behind your walls from here. Based on typical Kitsap County projects; actual pricing depends on site conditions, materials, structural work and permits. Every Bell &amp; Hammer estimate is free and written.</p>' +
+            '<div class="pl-out"><span>Starting Ballpark</span><strong id="plOut">\u2014</strong><small id="plPer"></small></div>' +
+            '<p class="pl-note"><strong>Starting point, not a quote.</strong> These ranges sit at the lower end of typical Kitsap County pricing so you have a place to start. Your actual price comes from a free, written estimate after we see the space, and it can be higher depending on site conditions, structural or water damage, material selections, permits, engineering and access. Appliances, fixtures and owner-selected materials are not included. Nothing here is an offer or a bid.</p>' +
             '<a href="#quote-form" class="btn btn-rust pl-cta">Request a Detailed Estimate</a></div>'));
         var type = est.querySelector('#plType'), size = est.querySelector('#plSize'), range = est.querySelector('#plRange'),
             unit = est.querySelector('#plUnit'), out = est.querySelector('#plOut'), per = est.querySelector('#plPer'), tier = 1;

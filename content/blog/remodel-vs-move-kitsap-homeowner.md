@@ -54,7 +54,7 @@ This is the factor that most tips the scale toward remodeling. If you're in a ne
 
 ### The Improvements You Need Are Within Scope
 
-A kitchen remodel (roughly $22,000-$40,000 at mid-range finishes), a bathroom upgrade ($8,000-$40,000 depending on finish level), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000) — these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
+A kitchen remodel (starting around $22,000-$34,000 at mid-range finishes), a bathroom upgrade (starting around $10,000-$30,000 depending on finish level), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000) — these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
 
 ### You Have Equity to Work With
 
