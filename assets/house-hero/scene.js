@@ -279,7 +279,7 @@ export function createScene(canvas, opts = {}) {
             for (const [h0, h1] of holes) { if (h0 > y) box(mat, xa, y, zo - t, xb, Math.min(h0, b), zo, parent); y = Math.max(y, h1); }
             if (y < b) box(mat, xa, y, zo - t, xb, b, zo, parent);
         }
-        if (mat === M.lining) return;
+        if (mat === M.lining || mat === M.osb) return;
         openings.forEach(o => {
             const f = 0.07, d = 0.12, z0 = -0.09, z1 = z0 + d;
             box(M.frame, o.x - f, o.y - f, z0, o.x + o.w + f, o.y, z1, parent);
@@ -298,6 +298,38 @@ export function createScene(canvas, opts = {}) {
                 box(M.trim, o.x - f - .03, o.y - f - .04, -0.02, o.x + o.w + f + .03, o.y - f, 0.07, parent); // sill
             }
         });
+    }
+    // Stud framing inside a wall (2x6 @ 16" o.c., plates, king/jack studs, headers, sills) as one instanced mesh,
+    // plus a plywood sheathing skin. Revealed bare at the top of the page, then covered as the house builds.
+    const unitBox = new THREE.BoxGeometry(1, 1, 1), dmy = new THREE.Object3D();
+    function frameWall(parent, w, ops, ranges, sheath = true) {
+        const bx = [];
+        const add = (x0, y0, x1, y1) => { if (x1 - x0 > .005 && y1 - y0 > .005) bx.push([x0, y0, x1, y1]); };
+        ranges.forEach(([a, b]) => {
+            const os = ops.filter(o => o.y < b && o.y + o.h > a);
+            add(0, a, w, a + .04); add(0, b - .08, w, b);                               // bottom plate, double top plate
+            const xs = []; for (let x = 0; x < w - .04; x += 0.406) xs.push(x); xs.push(w - .04);
+            xs.forEach(x => {
+                const o = os.find(o => x + .04 > o.x - .04 && x < o.x + o.w + .04);
+                if (!o) return add(x, a + .04, x + .04, b - .08);
+                if (o.y > a + .1) add(x, a + .04, x + .04, o.y - .04);                    // cripple below
+                if (o.y + o.h + .2 < b - .08) add(x, o.y + o.h + .2, x + .04, b - .08);  // cripple above
+            });
+            os.forEach(o => {
+                add(o.x - .08, a + .04, o.x - .04, b - .08); add(o.x + o.w + .04, a + .04, o.x + o.w + .08, b - .08); // king studs
+                add(o.x - .04, a + .04, o.x, Math.min(b - .08, o.y + o.h)); add(o.x + o.w, a + .04, o.x + o.w + .04, Math.min(b - .08, o.y + o.h)); // jacks
+                if (o.y + o.h < b - .08) add(o.x - .04, o.y + o.h, o.x + o.w + .04, Math.min(b - .08, o.y + o.h + .2)); // header
+                if (o.y > a + .1) add(o.x, o.y - .04, o.x + o.w, o.y);                    // sill
+            });
+            if (sheath) wall(parent, w, a, b, os.map(o => ({ x: o.x, y: Math.max(a, o.y), w: o.w, h: Math.min(b, o.y + o.h) - Math.max(a, o.y) })), M.osb, 0.012, -0.03);
+        });
+        const im = new THREE.InstancedMesh(unitBox, M.stud, bx.length);
+        bx.forEach(([x0, y0, x1, y1], i) => {
+            dmy.position.set((x0 + x1) / 2, (y0 + y1) / 2, -0.1); dmy.quaternion.identity(); dmy.scale.set(x1 - x0, y1 - y0, 0.13);
+            dmy.updateMatrix(); im.setMatrixAt(i, dmy.matrix);
+        });
+        parent.add(im);
+        return im;
     }
     function placed(x, y, z, ry = 0, parent = house) {
         const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g); return g;
@@ -341,7 +373,7 @@ export function createScene(canvas, opts = {}) {
         tufts.push({ x, y: GROUND + h * 0.2, z, a: 0, droop: -Math.PI / 2, len: h * 0.84, th: h * 0.16, shade: .05, up: true });
     });
     const needles = new THREE.InstancedMesh(cone, M.needle, tufts.length);
-    const dmy = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), col = new THREE.Color();
+    const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), col = new THREE.Color();
     const darkFir = new THREE.Color('#1b2c20'), lightFir = new THREE.Color('#2f4a33');
     tufts.forEach((tf, i) => {
         if (tf.up) { dmy.position.set(tf.x, tf.y, tf.z); dmy.quaternion.identity(); dmy.scale.set(tf.th * 2, tf.len, tf.th * 2); }
@@ -382,15 +414,19 @@ export function createScene(canvas, opts = {}) {
     const cutL1 = placed(-5, Y0, 4), cutL2 = placed(-5, Y0, 4);
     wall(cutL1, 4.5, 0, Ymid - Y0, [{ x: 1.0, y: 0.95, w: 2.5, h: 1.5, mullion: true }]);
     wall(cutL2, 4.5, Ymid - Y0, EAVE - Y0, [{ x: 1.4, y: 4.45, w: 1.2, h: 0.9 }]);
+    frameWall(cutL1, 4.5, [{ x: 1.0, y: 0.95, w: 2.5, h: 1.5 }], [[0, L1]]);
+    frameWall(cutL2, 4.5, [{ x: 1.4, y: 4.45, w: 1.2, h: 0.9 }], [[L1 + SLAB, EAVE - Y0]]);
     const frontR = placed(-0.5, Y0, 4);
     wall(frontR, 5.5, 0, Ymid - Y0, [{ x: 1.1, y: 0, w: 1.0, h: 2.2, door: true }, { x: 2.9, y: 0.95, w: 1.8, h: 1.5, mullion: true }]);
     wall(frontR, 5.5, Ymid - Y0, EAVE - Y0, [{ x: 1.3, y: 3.9, w: 2.4, h: 1.4, mullion: true }]);
+    frameWall(frontR, 5.5, [{ x: 1.1, y: 0, w: 1.0, h: 2.2 }, { x: 2.9, y: 0.95, w: 1.8, h: 1.5 }, { x: 1.3, y: 3.9, w: 2.4, h: 1.4 }], [[0, L1], [L1 + SLAB, EAVE - Y0]]);
     // belly band between storeys
     box(M.trim, -5.03, Ymid - .06, 4.0, 5.03, Ymid + .06, 4.06, house);
     // Left side (x = -5): deck slider at the back, the "siding section" upstairs peels off board by board in chapter 2
     const left = placed(-5, Y0, -4, -Math.PI / 2);
     wall(left, 8, 0, Ymid - Y0, [{ x: 0.8, y: 0, w: 2.6, h: 2.2, slider: true }, { x: 5.0, y: 0.95, w: 1.4, h: 1.4 }]);
     wall(left, 1.0, Ymid - Y0, EAVE - Y0);
+    frameWall(left, 8, [{ x: 0.8, y: 0, w: 2.6, h: 2.2 }, { x: 5.0, y: 0.95, w: 1.4, h: 1.4 }, { x: 5.1, y: 3.85, w: 1.2, h: 1.0 }], [[0, L1], [L1 + SLAB, EAVE - Y0]]);
     box(M.wrap, 1.0, Ymid - Y0, -0.16, 4.2, EAVE - Y0, -0.035, left);         // house wrap behind the section
     const boards = [];
     {
@@ -407,8 +443,10 @@ export function createScene(canvas, opts = {}) {
     // Right side (x = +5) and back (z = -4)
     const right = placed(5, Y0, 4, Math.PI / 2);
     wall(right, 8, 0, EAVE - Y0, [{ x: 1.6, y: 4.0, w: 1.4, h: 1.3 }]);
+    frameWall(right, 8, [{ x: 1.6, y: 4.0, w: 1.4, h: 1.3 }], [[0, L1], [L1 + SLAB, EAVE - Y0]]);
     const back = placed(5, Y0, -4, Math.PI);
     wall(back, 10, 0, EAVE - Y0, [{ x: 1.5, y: 0.95, w: 1.6, h: 1.5 }, { x: 6.2, y: 4.0, w: 1.6, h: 1.3 }]);
+    frameWall(back, 10, [{ x: 1.5, y: 0.95, w: 1.6, h: 1.5 }, { x: 6.2, y: 4.0, w: 1.6, h: 1.3 }], [[0, L1], [L1 + SLAB, EAVE - Y0]]);
     // Gable ends (triangles) on the left and right sides
     [[-5, -4, -Math.PI / 2], [5, 4, Math.PI / 2]].forEach(([x, z, ry]) => {
         const s = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(8, 0), new THREE.Vector2(4, RISE)]);
@@ -546,6 +584,7 @@ export function createScene(canvas, opts = {}) {
     ao(AO_SQ, 7.2, GROUND + .007, -0.6, 5.6, 6.2, addition);
     const addFront = placed(5.0, Y0, 1.8, 0, addition);
     wall(addFront, 2.6, 0, AH, [{ x: 0.45, y: 0.9, w: 1.8, h: 1.5, mullion: true }], M.addSiding);
+    frameWall(addFront, 2.6, [{ x: 0.45, y: 0.9, w: 1.8, h: 1.5 }], [[0, AH]]);
     const frameSec = placed(2.6, 0, 0, 0, addFront);
     const framingSiding = new THREE.Group(); frameSec.add(framingSiding);
     wall(framingSiding, 1.8, 0, AH, [], M.addSiding, 0.03);
@@ -555,8 +594,11 @@ export function createScene(canvas, opts = {}) {
     for (let x = 0.05; x < 1.8; x += 0.406) box(M.stud, x, 0.04, -0.17, x + .04, AH - .08, -0.045, frameSec);  // studs @ 16" o.c.
     box(M.stud, 0, 0, -0.17, 1.8, 0.04, -0.045, frameSec); box(M.stud, 0, AH - .08, -0.17, 1.8, AH, -0.045, frameSec);
     box(M.cavity, 0, 0, -0.19, 1.8, AH, -0.17, frameSec);
-    wall(placed(9.4, Y0, 1.8, Math.PI / 2, addition), 4.9, 0, AH, [{ x: 1.6, y: 0.9, w: 1.6, h: 1.4 }], M.addSiding);
-    wall(placed(9.4, Y0, -3.1, Math.PI, addition), 4.4, 0, AH, [], M.addSiding);
+    const addSide = placed(9.4, Y0, 1.8, Math.PI / 2, addition), addBack = placed(9.4, Y0, -3.1, Math.PI, addition);
+    wall(addSide, 4.9, 0, AH, [{ x: 1.6, y: 0.9, w: 1.6, h: 1.4 }], M.addSiding);
+    wall(addBack, 4.4, 0, AH, [], M.addSiding);
+    frameWall(addSide, 4.9, [{ x: 1.6, y: 0.9, w: 1.6, h: 1.4 }], [[0, AH]]);
+    frameWall(addBack, 4.4, [], [[0, AH]]);
     [[9.42, 1.82], [9.42, -3.12]].forEach(([x, z]) => box(M.trim, x - .07, Y0, z - .07, x + .07, Y0 + AH, z + .07, addition));
     const aRoof = new THREE.Group(); addition.add(aRoof);
     const shed = new THREE.Mesh(worldUV(new THREE.BoxGeometry(4.9, .12, 5.6), 1), M.roof);
@@ -605,7 +647,7 @@ export function createScene(canvas, opts = {}) {
     const fadeMats = [];
     [cutL1, cutL2, framingSiding, framingOsb].forEach(g => {
         const list = [];
-        g.traverse(o => { if (o.isMesh) { const src = o.material; o.material = src.clone(); if (src === M.frame) frameClones.push(o.material); if (src === M.glass) o.userData.glass = true; o.userData.baseOpacity = o.material.opacity; owned.push(o.material); list.push(o); } });
+        g.traverse(o => { if (o.isMesh) { const src = o.material; o.material = src.clone(); o.material.userData.src = src; if (src === M.frame) frameClones.push(o.material); if (src === M.glass) o.userData.glass = true; o.userData.baseOpacity = o.material.opacity; owned.push(o.material); list.push(o); } });
         fadeMats.push(list);
     });
     function fade(group, list, a) {
@@ -618,6 +660,20 @@ export function createScene(canvas, opts = {}) {
             o.castShadow = a > 0.5 && !o.userData.glass;
         });
     }
+
+    // Build-up at the top of the page: two rising "install lines". Sheathing, wrap and underlayment go on first,
+    // then siding, windows, doors, trim, roofing and interior finishes follow. Studs and rafters are never clipped.
+    renderer.localClippingEnabled = true;
+    const leadPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100), skinPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
+    const LEAD = new Set([M.osb, M.felt, M.wrap]);
+    const SKIN = new Set([M.deck, M.siding, M.addSiding, M.board, M.trim, M.gutter, M.frame, M.glass, M.roof, M.cedar, M.lining, M.paintWall, M.lamp, M.floor, M.tile, M.appliance]);
+    root.traverse(o => {
+        if (!o.isMesh) return;
+        const base = o.material.userData.src || o.material;
+        if (LEAD.has(base)) o.material.clippingPlanes = [leadPlane];
+        else if (SKIN.has(base)) o.material.clippingPlanes = [skinPlane];
+    });
+    const TOP = EAVE + RISE + 0.5;
 
     // Label anchors (world positions, updated with the moving parts)
     const anchors = {
@@ -653,6 +709,13 @@ export function createScene(canvas, opts = {}) {
             camera.lookAt(tx, ty, tz);
         }
 
+        // Build-up: framing only at b = 0, sheathing climbs, then the finished skin climbs over it
+        const bld = s.build ?? 1;
+        const sh = ease((bld - 0.12) / 0.45), sk = clamp01((bld - 0.38) / 0.62);
+        leadPlane.constant = bld >= 1 ? 100 : GROUND - 0.05 + (TOP - GROUND) * sh;
+        skinPlane.constant = bld >= 1 ? 100 : GROUND + 0.1 + (TOP - GROUND) * sk;
+        const inside = ease((bld - 0.8) / 0.2);
+
         // Exterior: roof layers separate (metal highest), siding boards peel top-down, frames warm to copper
         const r = s.roofLift;
         layers.metal.position.y = 1.5 * ease(r * 1.3);
@@ -674,14 +737,14 @@ export function createScene(canvas, opts = {}) {
         cutL1.position.z = 4 + 1.2 * c1; cutL2.position.z = 4 + 1.2 * c2;
         fade(cutL1, fadeMats[0], 1 - c1); fade(cutL2, fadeMats[1], 1 - c2);
         // floor laid plank row by plank row, then fixtures go in one at a time
-        planks.forEach((m, i) => { const t = stag(s.floorFinish, i, planks.length, 0.75); m.scale.x = Math.max(0.001, t); m.visible = t > 0.002; });
+        planks.forEach((m, i) => { const t = stag(Math.min(s.floorFinish, inside), i, planks.length, 0.75); m.scale.x = Math.max(0.001, t); m.visible = t > 0.002; });
         fit.forEach((m, i) => {
-            const t = stag(s.furnish, i, fit.length, 0.8);
+            const t = stag(Math.min(s.furnish, inside), i, fit.length, 0.8);
             m.visible = t > 0.002;
             m.scale.set(0.9 + 0.1 * t, Math.max(0.001, t), 0.9 + 0.1 * t);
             m.position.y = m.userData.y + 0.25 * (1 - t);
         });
-        pendants.forEach((g, i) => { const t = stag(s.furnish, 14 + i, 16, 0.8); g.visible = t > 0.01; g.position.y = 0.4 * (1 - t); });
+        pendants.forEach((g, i) => { const t = stag(Math.min(s.furnish, inside), 14 + i, 16, 0.8); g.visible = t > 0.01; g.position.y = 0.4 * (1 - t); });
         M.paintWall.color.copy(cDry).lerp(cPaint, s.paint);
         [M.cabinet, M.vanity].forEach(m => m.emissive.copy(cGold).multiplyScalar(0.2 * s.cabinets));
         M.deck.emissive.copy(cGold).multiplyScalar(0.12 * Math.max(s.cabinets, s.expandGlow));
@@ -696,7 +759,7 @@ export function createScene(canvas, opts = {}) {
         framingSiding.position.z = 0.55 * f1; fade(framingSiding, fadeMats[2], 1 - f1);
         framingOsb.position.z = 0.35 * f2; fade(framingOsb, fadeMats[3], 1 - f2);
         deckBoards.forEach((b, i) => {
-            const t = stag(s.deckBuild, i, deckBoards.length, 0.85);
+            const t = stag(Math.min(s.deckBuild, ease((bld - 0.55) / 0.4)), i, deckBoards.length, 0.85);
             b.visible = t > 0.002; b.scale.x = Math.max(0.001, t); b.position.y = DTOP - .04 + 0.2 * (1 - t);
         });
 
@@ -720,7 +783,7 @@ export function createScene(canvas, opts = {}) {
         anchors.framing.copy(anchorBase.framing).x += 1.15 * s.addition;
 
         // Only re-render the shadow map when something that casts shadows has moved
-        const key = [r, s.sidingOffset, s.cutaway, s.floorFinish, s.furnish, s.addition, s.framing, s.deckBuild, d].map(v => v.toFixed(3)).join();
+        const key = [bld, r, s.sidingOffset, s.cutaway, s.floorFinish, s.furnish, s.addition, s.framing, s.deckBuild, d].map(v => v.toFixed(3)).join();
         if (key !== lastShadowKey) { lastShadowKey = key; shadowDirty = true; }
     }
 

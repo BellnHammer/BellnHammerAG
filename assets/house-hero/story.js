@@ -3,7 +3,7 @@
 // Edit chapter ranges, camera stops and component timing here.
 
 export const CHAPTERS = [
-    { id: 'overview', label: 'Overview',     start: 0.00, end: 0.15, focus: 0.04 },
+    { id: 'overview', label: 'Overview',     start: 0.00, end: 0.15, focus: 0.135 },
     { id: 'exterior', label: 'Exterior',     start: 0.15, end: 0.35, focus: 0.26 },
     { id: 'interior', label: 'Interior',     start: 0.35, end: 0.60, focus: 0.49 },
     { id: 'expand',   label: 'Expand',       start: 0.60, end: 0.80, focus: 0.71 },
@@ -58,6 +58,7 @@ export function stateAt(p) {
         chapter: chapterAt(p),
         camera: camera(p),
         intro: 1 - ramp(p, 0.0, 0.05),                    // very small settle at the start
+        build: ramp(p, 0.006, 0.13),                       // opens on bare stud framing, builds up as you scroll
         // Chapter 2: exterior
         roofLift: win(p, 0.16, 0.24, 0.29, 0.355),          // roof layers separate: metal, underlayment, sheathing
         sidingOffset: win(p, 0.17, 0.26, 0.29, 0.35),       // siding boards peel off one by one

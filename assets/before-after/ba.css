@@ -84,3 +84,12 @@
     .bx[data-mode="static"] .bx-steps li { position: static; }
     .bx[data-mode="static"] .bx-sub { display: block; } .bx[data-mode="static"] .bx-actions { display: flex; }
 }
+
+/* Words removed: just the heading and the transformation, centred and larger */
+.bx-grid { grid-template-columns: 1fr; justify-items: center; gap: 28px; padding-top: 80px; }
+.bx-copy { text-align: center; }
+.bx-visual { width: 100%; }
+.bx-copy .tag { justify-content: center; }
+.bx-h2 { margin-bottom: 0; }
+.bx-tilt { width: min(100%, 900px, calc((100svh - 260px) * 1.25)); }
+@media (max-width: 899px) { .bx-tilt { width: min(92vw, calc((100svh - 240px) * 1.25)); } }

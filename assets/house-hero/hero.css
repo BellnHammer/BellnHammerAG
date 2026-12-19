@@ -1,6 +1,6 @@
 /* "House of Possibilities": experimental hero (preview only). Scoped to .hh; uses the site's brand variables. */
 .hh { position: relative; background: radial-gradient(ellipse 62% 70% at 66% 56%, #27221d 0%, #141210 52%, #0a0a0a 100%); color: var(--cream); }
-.hh[data-mode="loading"], .hh[data-mode="3d"] { height: 300vh; }
+.hh[data-mode="loading"], .hh[data-mode="3d"] { height: 340vh; }
 .hh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
 /* Visual layer: poster first, canvas fades in once the first frame is drawn */
