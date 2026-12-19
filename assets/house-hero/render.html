@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Dev tool: renders one frame of the house for making poster/still images.
+     /assets/house-hero/render.html?p=0.02&shift=0.14&bg=1   (p = story progress 0–1, shift = push house right, bg = brand backdrop) -->
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+body.bg{background:radial-gradient(ellipse 62% 70% at 66% 56%,#27221d 0%,#141210 52%,#0a0a0a 100%)}
+canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { createScene } from './scene.js';
+import { stateAt } from './story.js';
+const q = new URLSearchParams(location.search);
+if (q.get('bg')) document.body.className = 'bg';
+const s = createScene(document.getElementById('c'), { capture: true });
+s.resize(innerWidth, innerHeight, { shift: +(q.get('shift') ?? 0.14), fitAspect: +(q.get('fit') ?? 1.6) });
+s.setState(stateAt(+(q.get('p') ?? 0.02)));
+s.render(); s.render();
+document.title = 'rendered';
+</script></body></html>

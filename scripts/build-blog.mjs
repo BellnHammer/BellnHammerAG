@@ -331,6 +331,27 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 console.log('Site assembled in public/:', fs.readdirSync(OUT).length, 'top-level entries');
 
+// ── Experimental hero preview (content/house-hero.json). Writes public/<page> only; bellnhammer.html is untouched. ──
+const HH_CFG = path.join(ROOT, 'content/house-hero.json');
+const hhCfg = fs.existsSync(HH_CFG) ? JSON.parse(read('content/house-hero.json')) : { enabled: false };
+if (hhCfg.enabled) {
+  const home = read('bellnhammer.html');
+  const start = home.indexOf('<header class="hero">'), end = home.indexOf('</header>', start);
+  if (start < 0 || end < 0) throw new Error('house-hero preview: could not find the homepage hero');
+  const banner = `<style>@media (max-width:899px){#hh-preview-banner{top:auto !important;bottom:12px;width:max-content;max-width:calc(100% - 24px)}}</style><div id="hh-preview-banner" style="position:fixed;left:50%;transform:translateX(-50%);top:100px;z-index:9999;background:#111;border:1px solid #be7258;color:#e8e4df;font:500 12px/1.4 Inter,sans-serif;padding:9px 14px;letter-spacing:.5px;">` +
+    `Concept preview &middot; not live &nbsp;<a href="/" style="color:#c9a96e;text-decoration:underline;">Compare with the current homepage &rarr;</a></div>`;
+  const page = home.slice(0, start) + read('assets/house-hero/hero.html') + home.slice(end + '</header>'.length)
+    .replace(/\n<div class="divider"><\/div>/, '\n')
+    .replace('</body>', `${banner}\n<script type="module" src="assets/house-hero/hero.js"></script>\n</body>`);
+  const out = page
+    .replace('</head>', '<meta name="robots" content="noindex, nofollow">\n<link rel="stylesheet" href="assets/house-hero/hero.css">\n</head>')
+    .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://www.bellnhammer.com/">');
+  fs.writeFileSync(path.join(OUT, hhCfg.page), out);
+  console.log('House-hero preview written: public/' + hhCfg.page);
+} else {
+  fs.rmSync(path.join(OUT, 'assets/house-hero'), { recursive: true, force: true });
+}
+
 // ── Tell Bing/IndexNow (feeds Copilot and ChatGPT search) about the blog on production deploys ──
 if (process.env.VERCEL_ENV === 'production') {
   try {

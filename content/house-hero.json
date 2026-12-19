@@ -1,0 +1,5 @@
+{
+  "_about": "Experimental 'House of Possibilities' 3D hero. When enabled, the build writes a preview copy of the homepage (noindex, not in the sitemap, not linked) with the hero swapped for assets/house-hero/hero.html. The real homepage (bellnhammer.html) is never modified. Set enabled to false, or delete this file, to turn the preview off.",
+  "enabled": true,
+  "page": "house-preview.html"
+}

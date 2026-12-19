@@ -1,0 +1,85 @@
+/* "House of Possibilities" — experimental hero (preview only). Scoped to .hh; uses the site's brand variables. */
+.hh { position: relative; background: radial-gradient(ellipse 62% 70% at 66% 56%, #27221d 0%, #141210 52%, #0a0a0a 100%); color: var(--cream); }
+.hh[data-mode="loading"], .hh[data-mode="3d"] { height: 300vh; }
+.hh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* Visual layer: poster first, canvas fades in once the first frame is drawn */
+.hh-visual { position: absolute; inset: 0; }
+.hh-poster, .hh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hh-poster { object-fit: cover; object-position: 64% 50%; transition: opacity .8s ease; }
+.hh-canvas { opacity: 0; transition: opacity .8s ease; outline: none; }
+.hh.is-ready .hh-canvas { opacity: 1; }
+.hh.is-ready .hh-poster { opacity: 0; }
+.hh-visual::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.55) 30%, rgba(10,10,10,0) 52%), linear-gradient(to top, rgba(10,10,10,.85), rgba(10,10,10,0) 22%); }
+
+/* Copy: all chapters share one grid cell and crossfade */
+.hh-copy { position: relative; z-index: 3; height: 100%; display: grid; align-content: center; padding-top: 70px; padding-bottom: 70px; }
+.hh-panel { grid-area: 1 / 1; max-width: 600px; opacity: 0; visibility: hidden; transform: translateY(16px);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+.hh-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .55s ease .12s, transform .6s ease .12s, visibility 0s; }
+.hh-title { font-size: clamp(3rem, 6vw, 5.4rem); line-height: .93; margin-bottom: 22px; }
+.hh-title em, .hh-h2 em { font-style: normal; color: var(--rust); }
+.hh-h2 { font-size: clamp(2.4rem, 4.6vw, 4.1rem); line-height: .95; margin-bottom: 18px; }
+.hh-sub { color: #b9b3a8; font-size: 1.08rem; font-weight: 300; line-height: 1.75; margin-bottom: 30px; max-width: 460px; }
+.hh-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
+.hh-trust { color: var(--mid); font-size: .78rem; letter-spacing: .5px; line-height: 1.7; max-width: 470px; }
+.hh-trust a { color: var(--cream); border-bottom: 1px solid rgba(190,114,88,.5); }
+.hh-cue { margin-top: 34px; color: var(--mid); font-size: .68rem; letter-spacing: 3px; text-transform: uppercase; }
+.hh-cue span { display: inline-block; margin-left: 8px; color: var(--rust); animation: hhCue 2.2s ease-in-out 3; }
+@keyframes hhCue { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+.hh-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.hh-links a { color: var(--cream); font-size: .78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1px solid var(--rust); transition: color .3s, border-color .3s; }
+.hh-links a::after { content: ' \2192'; color: var(--rust); }
+.hh-links a:hover { color: var(--gold); border-color: var(--gold); }
+.hh-still { display: none; }
+
+/* Chapter indicator (distinct from service links: numbered, boxed, bottom-left) */
+.hh-chapters { position: absolute; z-index: 4; left: max(32px, calc((100vw - 1200px) / 2 + 32px)); bottom: 26px; }
+.hh-chapters ol { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+.hh-chapters button { font-family: 'Inter', sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--mid);
+    background: rgba(10,10,10,.55); border: 1px solid rgba(255,255,255,.1); padding: 9px 13px; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
+.hh-chapters button span { color: var(--dim); margin-right: 8px; transition: color .3s; }
+.hh-chapters button:hover { color: var(--cream); border-color: rgba(201,169,110,.45); }
+.hh-chapters button[aria-current="step"] { color: var(--cream); border-color: var(--rust); background: rgba(190,114,88,.12); }
+.hh-chapters button[aria-current="step"] span { color: var(--gold); }
+.hh-progress { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.05); }
+.hh-progress span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--rust), var(--gold)); transform-origin: left; transform: scaleX(0); }
+.hh-skip { position: absolute; z-index: 5; top: 112px; right: max(32px, calc((100vw - 1200px) / 2 + 32px)); color: var(--mid); font-size: .66rem; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 3px; transition: color .3s; }
+.hh-skip:hover { color: var(--cream); }
+.hh-caption { position: absolute; z-index: 4; right: max(32px, calc((100vw - 1200px) / 2 + 32px)); top: 140px; color: var(--dim); font-size: .66rem; letter-spacing: 1px; }
+.hh a:focus-visible, .hh button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Labels that follow points on the house (decorative; the same words are in the HTML copy) */
+.hh-labels { position: absolute; inset: 0; pointer-events: none; }
+.hh-label { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.hh-label i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,169,110,.2); }
+.hh-label span { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); white-space: nowrap; font-size: .64rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cream); background: rgba(10,10,10,.78); border: 1px solid rgba(201,169,110,.4); padding: 6px 10px; }
+
+/* ── Static alternative: phones, reduced motion, no WebGL, or 3D failed ── */
+.hh[data-mode="static"] .hh-stage { position: static; height: auto; overflow: visible; padding: 130px 0 30px; }
+.hh[data-mode="static"] .hh-visual, .hh[data-mode="static"] .hh-chapters, .hh[data-mode="static"] .hh-progress,
+.hh[data-mode="static"] .hh-skip, .hh[data-mode="static"] .hh-caption, .hh[data-mode="static"] .hh-cue { display: none; }
+.hh[data-mode="static"] .hh-copy { display: block; height: auto; padding: 0 32px; }
+.hh[data-mode="static"] .hh-panel { opacity: 1; visibility: visible; transform: none; transition: none; max-width: none; margin-bottom: 64px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 56px; align-items: center; }
+.hh[data-mode="static"] .hh-panel > :not(.hh-still) { grid-column: 1; }
+.hh[data-mode="static"] .hh-still { display: block; grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+.hh[data-mode="static"] .hh-panel[data-ch="4"] { display: block; text-align: left; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.06); }
+.hh-still img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.05); }
+.hh-still figcaption { margin-top: 8px; color: var(--dim); font-size: .7rem; letter-spacing: 1px; }
+@media (max-width: 899px) {
+    .hh[data-mode="static"] .hh-stage { padding-top: 110px; }
+    .hh[data-mode="static"] .hh-copy { padding: 0 22px; }
+    .hh[data-mode="static"] .hh-panel { display: block; margin-bottom: 52px; }
+    .hh[data-mode="static"] .hh-still { margin-top: 24px; }
+    .hh-title { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+    .hh-h2 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+    .hh-actions { flex-direction: column; }
+    .hh-actions .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hh-panel, .hh-poster, .hh-canvas { transition: none !important; }
+    .hh-cue span { animation: none; }
+}
