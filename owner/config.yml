@@ -1,4 +1,4 @@
-# Blog editor (Decap CMS) — opened at https://www.bellnhammer.com/owner/
+# Blog editor (Decap CMS) | opened at https://www.bellnhammer.com/owner/
 # Saving a post commits it to GitHub; Vercel then runs scripts/build-blog.mjs and publishes it (about 1 minute).
 backend:
   name: github
@@ -38,7 +38,7 @@ collections:
     slug: "{{slug}}"
     extension: md
     format: frontmatter
-    summary: "{{title}} — {{category}}"
+    summary: "{{title}}, {{category}}"
     sortable_fields: [date, title, category]
     view_groups:
       - { label: Category, field: category }

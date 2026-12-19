@@ -46,15 +46,15 @@ Remodeling is usually the right call when:
 
 ### Your Home Has Good Bones
 
-If the foundation is solid, the roof is in good shape, and the structure is sound, everything else is changeable. Kitchens, bathrooms, bedrooms, layout — all of it can be reimagined. Many homes across Kitsap County were well-built but have simply aged. The structure is fine; the finishes and layout just haven't kept up with how families live today.
+If the foundation is solid, the roof is in good shape, and the structure is sound, everything else is changeable. Kitchens, bathrooms, bedrooms, layout: all of it can be reimagined. Many homes across Kitsap County were well-built but have simply aged. The structure is fine; the finishes and layout just haven't kept up with how families live today.
 
 ### You Love Your Location
 
-This is the factor that most tips the scale toward remodeling. If you're in a neighborhood you love, near schools that work for your kids, close to your commute (whether that's PSNS, Bangor, or the Bremerton ferry), or on a piece of property with views or privacy you can't replicate — stay. You can't remodel a location into a new house. Location is the one thing you can't change.
+This is the factor that most tips the scale toward remodeling. If you're in a neighborhood you love, near schools that work for your kids, close to your commute (whether that's PSNS, Bangor, or the Bremerton ferry), or on a piece of property with views or privacy you can't replicate. Stay. You can't remodel a location into a new house. Location is the one thing you can't change.
 
 ### The Improvements You Need Are Within Scope
 
-A kitchen remodel (starting around $22,000-$34,000 at mid-range finishes), a bathroom upgrade (starting around $10,000-$30,000 depending on finish level), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000) — these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
+A kitchen remodel (starting around $22,000-$34,000 at mid-range finishes), a bathroom upgrade (starting around $10,000-$30,000 depending on finish level), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000): these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
 
 ### You Have Equity to Work With
 
@@ -95,9 +95,9 @@ Keep in mind: ROI at resale isn't the only measure. If a remodel gives you ten m
 
 ## The Emotional Factor
 
-We'd be leaving out the most important piece if we only talked about numbers. Your home is where your family lives. The tree your kids climb, the neighbors you know, the coffee shop you walk to, the way the light comes through the kitchen window in the morning — these things have value that doesn't show up on a spreadsheet.
+We'd be leaving out the most important piece if we only talked about numbers. Your home is where your family lives. The tree your kids climb, the neighbors you know, the coffee shop you walk to, the way the light comes through the kitchen window in the morning. These things have value that doesn't show up on a spreadsheet.
 
-We've worked with homeowners in Kitsap County who were ready to list their home until they realized they could get exactly what they needed with a well-planned remodel. Seeing their kitchen open up, watching a new primary suite come together, or walking into a finished ADU where their aging parents will live independently — that's a different kind of return on investment.
+We've worked with homeowners in Kitsap County who were ready to list their home until they realized they could get exactly what they needed with a well-planned remodel. Seeing their kitchen open up, watching a new primary suite come together, or walking into a finished ADU where their aging parents will live independently. That's a different kind of return on investment.
 
 ## How to Decide
 
@@ -107,4 +107,4 @@ Ask yourself three questions:
 2.  **Do I love where I live?** If the answer is yes, that alone is a strong argument for remodeling.
 3.  **Can I afford to remodel without over-leveraging?** If you can fund the remodel through equity or savings and the cost is reasonable relative to your home's value, it's almost always the smarter financial move compared to the full cost of selling and buying.
 
-At Bell & Hammer, we're **licensed, bonded & insured** residential builders serving Kitsap County. We're not going to tell you to remodel when moving is the right answer — that's not how we operate. But if your home has good bones and the right location, we can help you see what's possible. Start by exploring [our services](/#services) or give us a call to talk through your situation.
+At Bell & Hammer, we're **licensed, bonded & insured** residential builders serving Kitsap County. We're not going to tell you to remodel when moving is the right answer. That's not how we operate. But if your home has good bones and the right location, we can help you see what's possible. Start by exploring [our services](/#services) or give us a call to talk through your situation.

@@ -63,7 +63,7 @@ const catByName = new Map(cats.map(c => [c.name, c]));
 for (const s of catData.subcategories || []) {
   if (!s || !s.name) continue;
   const parent = catByName.get(s.parent);
-  if (!parent) { warn(`subcategory "${s.name}" has unknown parent "${s.parent}" — skipped`); continue; }
+  if (!parent) { warn(`subcategory "${s.name}" has unknown parent "${s.parent}", skipped`); continue; }
   parent.subs.push({ ...s, slug: slugify(s.name), parentCat: parent });
 }
 const catUrl = c => `/blog/category/${c.slug}.html`;
@@ -74,7 +74,7 @@ const posts = [];
 for (const file of fs.readdirSync(path.join(ROOT, 'content/blog')).filter(f => f.endsWith('.md')).sort()) {
   const { data, content } = matter(read('content/blog/' + file));
   if (data.draft) { console.log('  draft, skipped:', file); continue; }
-  if (!data.title) { warn(file + ' has no title — skipped'); continue; }
+  if (!data.title) { warn(file + ' has no title, skipped'); continue; }
   const slug = slugify(path.basename(file, '.md'));
   const cat = catByName.get(data.category);
   if (!cat) warn(`${file}: category "${data.category}" not found`);
@@ -230,7 +230,7 @@ function listing({ path: pth, title, heading, lead, list, cat, sub, trail }) {
   const body = `
 <header class="article-hero wide"><div class="container">${crumbHtml}<h1>${heading}</h1>${lead ? `<p class="hero-lead">${esc(lead)}</p>` : ''}</div></header>
 ${blogNav(cat, sub)}
-<section class="blog-wrap">${chips}${list.length ? `<div class="post-grid">${list.map(p => card(p)).join('')}</div>` : '<p class="empty">No articles here yet &mdash; check back soon.</p>'}</section>`;
+<section class="blog-wrap">${chips}${list.length ? `<div class="post-grid">${list.map(p => card(p)).join('')}</div>` : '<p class="empty">No articles here yet. Check back soon.</p>'}</section>`;
   const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + pth, description: lead, isPartOf: { '@id': SITE + '/blog.html#blog' } }, itemList(list, title), crumbLd];
   write(pth.slice(1), page({ path: pth, title: `${title} | Bell & Hammer Blog`, description: lead || `${title} articles from Bell & Hammer, a Kitsap County general contractor.`, body, schema, noindex: !list.length }));
 }
@@ -238,7 +238,7 @@ for (const c of cats) {
   const inCat = posts.filter(p => p.cat === c);
   listing({ path: catUrl(c), title: c.name, heading: esc(c.name), lead: c.description, list: inCat, cat: c, trail: [['Home', '/'], ['Blog', '/blog.html'], [c.name, catUrl(c)]] });
   for (const s of c.subs) {
-    listing({ path: subUrl(s), title: `${s.name} — ${c.name}`, heading: `${esc(s.name)}`, lead: s.description, list: inCat.filter(p => p.sub === s), cat: c, sub: s,
+    listing({ path: subUrl(s), title: `${s.name} | ${c.name}`, heading: `${esc(s.name)}`, lead: s.description, list: inCat.filter(p => p.sub === s), cat: c, sub: s,
       trail: [['Home', '/'], ['Blog', '/blog.html'], [c.name, catUrl(c)], [s.name, subUrl(s)]] });
   }
 }
@@ -249,7 +249,7 @@ for (const c of cats) {
   const topics = cats.map(c => { const n = posts.filter(p => p.cat === c).length; return `<a class="topic" href="${catUrl(c)}"><h3>${esc(c.name)}</h3><p>${esc(c.description || '')}</p><span class="count">${n} article${n === 1 ? '' : 's'}${c.subs.length ? ` &middot; ${c.subs.length} topic${c.subs.length === 1 ? '' : 's'}` : ''}</span></a>`; }).join('');
   const body = `
 <header class="article-hero wide"><div class="container">${crumbHtml}<div class="tag">Resources</div><h1>The <em>Blog</em></h1>
-<p class="hero-lead">Straight answers on remodel costs, permits, timelines and materials from a licensed Kitsap County general contractor &mdash; based on real job sites, not national averages.</p></div></header>
+<p class="hero-lead">Straight answers on remodel costs, permits, timelines and materials from a licensed Kitsap County general contractor, based on real job sites, not national averages.</p></div></header>
 ${blogNav(null, null)}
 <section class="blog-wrap">
   ${posts.length ? `<div class="post-grid">${posts.map((p, i) => card(p, i === 0)).join('')}</div>` : '<p class="empty">Articles coming soon.</p>'}
@@ -257,7 +257,7 @@ ${blogNav(null, null)}
 </section>`;
   const schema = [{ '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/blog.html#blog', name: 'Bell & Hammer Blog', url: SITE + '/blog.html', publisher: PUBLISHER, inLanguage: 'en-US',
     blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + p.url, datePublished: p.date, dateModified: p.updated })) }, crumbLd];
-  write('blog.html', page({ path: '/blog.html', title: 'Blog — Remodel Costs, Permits & Materials in Kitsap County | Bell & Hammer', description: 'Straight answers on remodel costs, permits, timelines and materials from a licensed Kitsap County general contractor.', body, schema }));
+  write('blog.html', page({ path: '/blog.html', title: 'Blog | Remodel Costs, Permits & Materials in Kitsap County | Bell & Hammer', description: 'Straight answers on remodel costs, permits, timelines and materials from a licensed Kitsap County general contractor.', body, schema }));
 }
 
 // ── RSS ──
@@ -295,7 +295,7 @@ ${posts.map(p => `- [${p.title}](${SITE}${p.url}): ${p.quick_answer || p.descrip
 - [Full article text](${SITE}/llms-full.txt)
 - [RSS feed](${SITE}/blog/feed.xml)
 `);
-write('llms-full.txt', `# Bell & Hammer — Full Article Text\n\nSource: ${SITE}/blog.html · Licensed WA general contractor ${LICENSE} · Kitsap County, WA\n\n` +
+write('llms-full.txt', `# Bell & Hammer | Full Article Text\n\nSource: ${SITE}/blog.html · Licensed WA general contractor ${LICENSE} · Kitsap County, WA\n\n` +
   posts.map(p => [`---\n\n# ${p.title}`, `URL: ${SITE}${p.url}`, `Updated: ${p.updated}`, p.cat ? `Topic: ${p.cat.name}${p.sub ? ' > ' + p.sub.name : ''}` : '',
     p.quick_answer ? `\n**Quick answer:** ${p.quick_answer}` : '', p.takeaways.length ? '\n**Key takeaways:**\n' + p.takeaways.map(t => '- ' + t).join('\n') : '',
     '\n' + p.markdown.trim(), p.faq.length ? '\n## Frequently Asked Questions\n\n' + p.faq.map(f => `### ${f.question}\n\n${f.answer}`).join('\n\n') : ''].filter(Boolean).join('\n')).join('\n\n') + '\n');
