@@ -1,95 +1,48 @@
-/* Before & After (experiment): scroll-driven 3D transformation reveal. Scoped to .bx */
-.bx { position: relative; background: radial-gradient(ellipse 55% 60% at 68% 50%, #1f1b17 0%, #111 55%, #0a0a0a 100%); color: var(--cream); --r: 0; --ry: -22deg; --rx: 9deg; --z: -60px; --calls: 0; }
-.bx[data-mode="loading"], .bx[data-mode="3d"], .bx[data-mode="css"] { height: 260vh; }
+/* Before & After (experiment): stud-width strips flip from framing to finished. Scoped to .bx */
+.bx { position: relative; background: radial-gradient(ellipse 60% 60% at 50% 58%, #1f1b17 0%, #111 55%, #0a0a0a 100%); color: var(--cream); --r: 0; --rx: 10deg; --ry: 0deg; }
+.bx[data-mode="loading"], .bx[data-mode="3d"] { height: 250vh; }
 .bx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
-.bx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; width: 100%; padding-top: 70px; }
+.bx-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 30px; padding-top: 70px; }
 
-/* Copy */
-.bx-h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: .95; margin-bottom: 18px; color: var(--cream); }
-.bx-h2 em { font-style: normal; color: var(--rust); }
-.bx-sub { color: #b9b3a8; font-size: 1.05rem; font-weight: 300; line-height: 1.7; max-width: 430px; margin-bottom: 30px; }
-.bx-steps { list-style: none; margin: 0 0 34px; padding: 0; border-left: 1px solid rgba(255,255,255,.08); }
-.bx-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0 12px 20px; position: relative; opacity: .38; transition: opacity .45s ease; }
-.bx-steps li::before { content: ''; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(var(--rust), var(--gold)); transform: scaleY(0); transform-origin: top; transition: transform .5s ease; }
-.bx-steps li.is-on { opacity: 1; }
-.bx-steps li.is-on::before { transform: scaleY(1); }
-.bx-steps span { font-family: 'Bebas Neue', sans-serif; color: var(--rust); font-size: 1.05rem; letter-spacing: 1px; padding-top: 1px; }
-.bx-steps strong { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.25rem; letter-spacing: 1.5px; color: var(--cream); margin-bottom: 3px; }
-.bx-steps p { color: var(--mid); font-size: .86rem; line-height: 1.6; font-weight: 300; margin: 0; max-width: 380px; }
-.bx-actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-.bx-more { color: var(--cream); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid rgba(190,114,88,.5); padding-bottom: 3px; }
+/* "Framed. Finished." the active word lights up */
+.bx-words { font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: .92; letter-spacing: 1px; text-align: center; margin: 0; color: var(--cream); white-space: nowrap; }
+.bx-words span { display: inline-block; transition: color .5s ease; }
+.bx-w1 { opacity: calc(1 - var(--r) * .72); }
+.bx-w2 { opacity: calc(.28 + var(--r) * .72); }
+.bx.is-done .bx-w2 { color: var(--rust); }
 
-/* 3D card */
-.bx-visual { perspective: 1400px; perspective-origin: 50% 40%; display: flex; flex-direction: column; align-items: center; }
-.bx-tilt { position: relative; width: min(100%, 640px, calc((100svh - 200px) * 1.25)); transform-style: preserve-3d;
-    transform: translateZ(var(--z)) rotateX(var(--rx)) rotateY(var(--ry)); will-change: transform; }
-.bx-card { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #151413; border: 1px solid rgba(201,169,110,.28);
-    box-shadow: 0 40px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.6); transform: translateZ(0); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.bx-back { position: absolute; inset: 0; background: linear-gradient(135deg, #3a2a20, #15110e); transform: translateZ(-16px); border: 1px solid rgba(190,114,88,.25); }
-.bx-back::after { content: ''; position: absolute; inset: -30px; background: radial-gradient(closest-side, rgba(190,114,88,calc(.10 + .22 * var(--r))), transparent); filter: blur(10px); transform: translateZ(-30px); }
+/* The photo card, in 3D */
+.bx-view { width: min(100%, 920px, calc((100svh - 250px) * 1.25)); perspective: 1600px; perspective-origin: 50% 35%; }
+.bx-card { position: relative; aspect-ratio: 5 / 4; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry));
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bx-card::before { content: ''; position: absolute; inset: 6% 4% -4%; background: rgba(0,0,0,.75); filter: blur(34px); transform: translateZ(-60px); }
 .bx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
-.bx-before { filter: saturate(.55) contrast(1.05) brightness(.9) sepia(.08); }
-.bx-after { clip-path: inset(0 calc(100% - var(--r) * 100%) 0 0); }
-.bx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.bx-line { position: absolute; top: 0; bottom: 0; left: calc(var(--r) * 100%); width: 2px; margin-left: -1px; background: linear-gradient(var(--gold), var(--rust));
-    box-shadow: 0 0 18px 3px rgba(190,114,88,.55); opacity: calc(min(1, var(--r) * 12) * min(1, (1 - var(--r)) * 12)); }
-.bx-glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
-    background: linear-gradient(calc(105deg + var(--ry) * 2), rgba(255,255,255,0) 30%, rgba(255,240,220,.28) 48%, rgba(255,255,255,0) 66%); }
-.bx-chip { position: absolute; top: 18px; font-family: 'Bebas Neue', sans-serif; font-size: .78rem; letter-spacing: 3px; padding: 6px 14px; transition: opacity .4s ease; transform: translateZ(0); }
-.bx-chip-b { left: 18px; background: rgba(10,10,10,.78); color: var(--mid); border: 1px solid rgba(255,255,255,.1); opacity: calc(1 - var(--r) * 1.6); }
-.bx-chip-a { right: 18px; background: var(--rust); color: var(--dark); opacity: calc((var(--r) - .6) * 3); }
-.bx-meter { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 2px; background: rgba(255,255,255,.14); }
-.bx-meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--rust), var(--gold)); transform-origin: left; transform: scaleX(var(--r)); }
+.bx-before { opacity: 0; }
+.bx[data-mode="3d"] .bx-img { opacity: 0; }
 
-/* Floating callouts sit in front of the card in 3D space */
-.bx-call { position: absolute; white-space: nowrap; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream);
-    background: rgba(10,10,10,.82); border: 1px solid rgba(201,169,110,.45); padding: 8px 12px 8px 26px; pointer-events: none;
-    opacity: var(--calls); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.bx-call i { position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,169,110,.2); }
-.bx-call b { color: var(--rust); font-weight: 500; }
-.bx-call-1 { left: -18%; bottom: 14%; transform: translateZ(calc(90px * var(--calls))) translateY(calc(16px * (1 - var(--calls)))); }
-.bx-call-2 { right: -16%; top: 34%; transform: translateZ(calc(120px * var(--calls))) translateY(calc(16px * (1 - var(--calls)))); }
-.bx-call-3 { right: -12%; top: 9%; transform: translateZ(calc(70px * var(--calls))) translateY(calc(16px * (1 - var(--calls)))); }
-.bx-hint { margin-top: 26px; color: var(--mid); font-size: .66rem; letter-spacing: 3px; text-transform: uppercase; }
+.bx-strips { position: absolute; inset: 0; transform-style: preserve-3d; }
+.bx-strip { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; will-change: transform; }
+.bx-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+.bx-face::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; }
+.bx-face.is-back { transform: rotateY(180deg); }
+/* thin edge so a turning strip reads as a solid board */
+.bx-edge { position: absolute; top: 0; bottom: 0; width: 14px; left: 50%; margin-left: -7px; background: linear-gradient(90deg, #6f4b31, #a77a52 50%, #6f4b31); transform: rotateY(90deg); }
+.bx-glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; transform: translateZ(1px);
+    background: linear-gradient(calc(110deg + var(--ry) * 3), rgba(255,255,255,0) 32%, rgba(255,240,220,.22) 50%, rgba(255,255,255,0) 68%); }
 
-/* WebGL mode: the shader draws both photos; the <img> tags stay for screen readers */
-.bx[data-mode="3d"] .bx-canvas { display: block; }
-.bx[data-mode="3d"] .bx-img, .bx[data-mode="3d"] .bx-line { opacity: 0; }
-
-/* Static (reduced motion): side by side, no scroll pinning */
+/* Static (reduced motion): side by side */
 .bx[data-mode="static"] .bx-stage { position: static; height: auto; padding: 110px 0 90px; }
-.bx[data-mode="static"] .bx-steps li { opacity: 1; }
-.bx[data-mode="static"] .bx-steps li::before, .bx[data-mode="static"] .bx-line, .bx[data-mode="static"] .bx-meter, .bx[data-mode="static"] .bx-glare,
-.bx[data-mode="static"] .bx-call, .bx[data-mode="static"] .bx-back, .bx[data-mode="static"] .bx-hint { display: none; }
-.bx[data-mode="static"] .bx-tilt { transform: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.bx[data-mode="static"] .bx-card { display: contents; }
-.bx[data-mode="static"] .bx-img { position: relative; aspect-ratio: 5 / 4; height: auto; clip-path: none; }
-.bx[data-mode="static"] .bx-chip { display: none; }
+.bx[data-mode="static"] .bx-w1, .bx[data-mode="static"] .bx-w2 { opacity: 1; }
+.bx[data-mode="static"] .bx-w2 { color: var(--rust); }
+.bx[data-mode="static"] .bx-view { width: 100%; perspective: none; }
+.bx[data-mode="static"] .bx-card { aspect-ratio: auto; transform: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; cursor: default; }
+.bx[data-mode="static"] .bx-card::before, .bx[data-mode="static"] .bx-strips, .bx[data-mode="static"] .bx-glare { display: none; }
+.bx[data-mode="static"] .bx-img { position: relative; opacity: 1; aspect-ratio: 5 / 4; height: auto; }
 
 @media (max-width: 899px) {
-    .bx[data-mode="loading"], .bx[data-mode="3d"], .bx[data-mode="css"] { height: 230vh; }
-    .bx-grid { grid-template-columns: 1fr; gap: 18px; padding-top: 64px; }
-    .bx-sub, .bx-actions, .bx-hint { display: none; }
-    .bx-h2 { font-size: 2.4rem; margin-bottom: 6px; }
-    .bx-steps { margin: 0; border: 0; min-height: 76px; position: relative; }
-    .bx-steps li { position: absolute; inset: 0 0 auto 0; padding: 4px 0; opacity: 0; }
-    .bx-steps li.is-on { opacity: 1; }
-    .bx-steps li::before { display: none; }
-    .bx-tilt { width: min(86vw, calc((100svh - 300px) * 1.25)); }
-    .bx-call { font-size: .6rem; padding: 6px 9px 6px 22px; }
-    .bx-call i { left: 8px; }
-    .bx-call-1 { left: -6%; } .bx-call-2 { right: -6%; } .bx-call-3 { right: -4%; }
-    .bx[data-mode="static"] .bx-stage { padding: 80px 0 60px; }
-    .bx[data-mode="static"] .bx-steps { min-height: 0; }
-    .bx[data-mode="static"] .bx-steps li { position: static; }
-    .bx[data-mode="static"] .bx-sub { display: block; } .bx[data-mode="static"] .bx-actions { display: flex; }
+    .bx[data-mode="loading"], .bx[data-mode="3d"] { height: 220vh; }
+    .bx-wrap { gap: 22px; }
+    .bx-words { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+    .bx-view { width: min(94vw, calc((100svh - 220px) * 1.25)); }
+    .bx[data-mode="static"] .bx-card { grid-template-columns: 1fr; }
 }
-
-/* Words removed: just the heading and the transformation, centred and larger */
-.bx-grid { grid-template-columns: 1fr; justify-items: center; gap: 28px; padding-top: 80px; }
-.bx-copy { text-align: center; }
-.bx-visual { width: 100%; }
-.bx-copy .tag { justify-content: center; }
-.bx-h2 { margin-bottom: 0; }
-.bx-tilt { width: min(100%, 900px, calc((100svh - 260px) * 1.25)); }
-@media (max-width: 899px) { .bx-tilt { width: min(92vw, calc((100svh - 240px) * 1.25)); } }
