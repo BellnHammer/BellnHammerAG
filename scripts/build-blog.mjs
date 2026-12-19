@@ -343,13 +343,19 @@ if (hhCfg.enabled) {
   const page = home.slice(0, start) + read('assets/house-hero/hero.html') + home.slice(end + '</header>'.length)
     .replace(/\n<div class="divider"><\/div>/, '\n')
     .replace('</body>', `${banner}\n<script type="module" src="assets/house-hero/hero.js"></script>\n</body>`);
-  const out = page
-    .replace('</head>', '<meta name="robots" content="noindex, nofollow">\n<link rel="stylesheet" href="assets/house-hero/hero.css">\n</head>')
+  // Transformation reveal replaces the old before/after slider (preview only)
+  const baStart = page.indexOf('<section class="section ba" id="work">'), baEnd = page.indexOf('</section>', baStart);
+  if (baStart < 0 || baEnd < 0) throw new Error('house-hero preview: could not find the before/after section');
+  const withBa = page.slice(0, baStart) + read('assets/before-after/ba.html') + page.slice(baEnd + '</section>'.length);
+  const out = withBa
+    .replace('</body>', '<script type="module" src="assets/before-after/ba.js"></script>\n</body>')
+    .replace('</head>', '<meta name="robots" content="noindex, nofollow">\n<link rel="stylesheet" href="assets/house-hero/hero.css">\n<link rel="stylesheet" href="assets/before-after/ba.css">\n</head>')
     .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://www.bellnhammer.com/">');
   fs.writeFileSync(path.join(OUT, hhCfg.page), out);
   console.log('House-hero preview written: public/' + hhCfg.page);
 } else {
   fs.rmSync(path.join(OUT, 'assets/house-hero'), { recursive: true, force: true });
+  fs.rmSync(path.join(OUT, 'assets/before-after'), { recursive: true, force: true });
 }
 
 // ── Tell Bing/IndexNow (feeds Copilot and ChatGPT search) about the blog on production deploys ──

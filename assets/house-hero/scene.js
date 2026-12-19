@@ -220,7 +220,7 @@ export function createScene(canvas, opts = {}) {
         appliance: std({ color: '#9a9b9a', roughness: .35, metalness: .7 }),
         bark: std({ color: '#4a3526', roughness: 1 }),
         needle: std({ color: '#ffffff', roughness: .92, flatShading: true }),
-        shrub: std({ color: '#ffffff', roughness: .95, flatShading: true }),
+        shrub: std({ color: '#ffffff', roughness: .95 }),
         lamp: std({ color: '#ffd9a0', emissive: '#ffb866', emissiveIntensity: 0 }),
         mirror: std({ color: '#9fb0b8', roughness: .04, metalness: 1 }),
         cavity: std({ color: '#5f574c', roughness: 1 }),
@@ -360,9 +360,11 @@ export function createScene(canvas, opts = {}) {
 
     // ── Shrubs: lumpy, slightly noisy foliage balls in the beds ──
     const shrubGeos = [0, 1, 2].map(() => {
-        const g = new THREE.IcosahedronGeometry(0.42, 2), p = g.attributes.position, v = new THREE.Vector3();
-        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = 0.82 + rnd() * .3; p.setXYZ(i, v.x * n, v.y * n, v.z * n); }
-        g.computeVertexNormals(); return g;
+        const g = new THREE.IcosahedronGeometry(0.42, 4), p = g.attributes.position, v = new THREE.Vector3();
+        const off = rnd() * 10; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = 0.86 + 0.14 * Math.sin(v.x * 9 + off) * Math.sin(v.y * 11 + off * 2) + 0.06 * Math.sin(v.z * 23 + off); p.setXYZ(i, v.x * n, v.y * n, v.z * n); }
+        // smooth, rounded shading: normals point out from the centre (the geometry is non-indexed)
+        const nr = g.attributes.normal; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); nr.setXYZ(i, v.x, v.y, v.z); }
+        nr.needsUpdate = true; return g;
     });
     const shrubCol = ['#2c4428', '#355230', '#3d5a2f', '#2a3f2c'];
     [[-4.3, 4.7], [-3.25, 4.8], [-2.2, 4.65], [-1.1, 4.75], [2.8, 4.7], [3.8, 4.8], [4.6, 4.65], [6.2, 2.6], [8.9, 2.7], [-10.0, 1.6], [-10.6, 0.6]].forEach(([x, z], i) => {

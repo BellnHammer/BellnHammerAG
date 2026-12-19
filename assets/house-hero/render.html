@@ -3,6 +3,7 @@
      /assets/house-hero/render.html?p=0.02&shift=0.14&bg=1   (p = story progress 0–1, shift = push house right, bg = brand backdrop) -->
 <html><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+body.dusk{background:radial-gradient(ellipse 90% 70% at 60% 105%,#c7774a 0%,#5a4660 30%,#22263d 62%,#0d0f1a 100%)}
 body.bg{background:radial-gradient(ellipse 62% 70% at 66% 56%,#27221d 0%,#141210 52%,#0a0a0a 100%)}
 canvas{display:block;width:100vw;height:100vh}</style></head>
 <body><canvas id="c"></canvas>
@@ -10,10 +11,13 @@ canvas{display:block;width:100vw;height:100vh}</style></head>
 import { createScene } from './scene.js';
 import { stateAt } from './story.js';
 const q = new URLSearchParams(location.search);
-if (q.get('bg')) document.body.className = 'bg';
-const s = createScene(document.getElementById('c'), { capture: true });
-s.resize(innerWidth, innerHeight, { shift: +(q.get('shift') ?? 0.14), fitAspect: +(q.get('fit') ?? 1.6) });
-s.setState(stateAt(+(q.get('p') ?? 0.02)));
+if (q.get('bg')) document.body.className = q.get('bg') === 'dusk' ? 'dusk' : 'bg';
+const s = createScene(document.getElementById('c'), { capture: true, dist: q.get('cam') ? 1 : undefined });
+s.resize(innerWidth, innerHeight, { shift: +(q.get('shift') ?? 0.14), fitAspect: q.get('cam') ? 0.01 : +(q.get('fit') ?? 1.6) });
+const st = stateAt(+(q.get('p') ?? 0.02));
+// optional exact camera for hero shots: &cam=x,y,z&look=x,y,z
+if (q.get('cam')) { st.camera = { pos: q.get('cam').split(',').map(Number), target: (q.get('look') || '0,2,0').split(',').map(Number) }; st.intro = 0; }
+s.setState(st);
 s.render(); s.render();
 document.title = 'rendered';
 </script></body></html>
