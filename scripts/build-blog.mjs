@@ -109,7 +109,7 @@ posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.tit
 // ── Page shell ──
 function page({ path: p, title, description, body, schema = [], ogType = 'website', image, noindex }) {
   const url = SITE + p;
-  const img = image ? (image.startsWith('http') ? image : SITE + image) : SITE + '/images/logo.png';
+  const img = image ? (image.startsWith('http') ? image : SITE + image) : SITE + '/images/logo-full.jpg';
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en">
@@ -212,7 +212,7 @@ ${related.length ? `<section class="related"><div class="tag">Keep Reading</div>
     headline: p.title.slice(0, 110), description: p.description, url: SITE + p.url, mainEntityOfPage: SITE + p.url,
     datePublished: p.date, dateModified: p.updated, wordCount: p.words, inLanguage: 'en-US',
     articleSection: p.cat ? p.cat.name : undefined, keywords: [p.cat?.name, p.sub?.name, 'Kitsap County'].filter(Boolean).join(', '),
-    image: p.cover ? SITE + p.cover : SITE + '/images/logo.png',
+    image: p.cover ? SITE + p.cover : SITE + '/images/logo-full.jpg',
     author: a.type === 'Person' ? { '@type': 'Person', name: p.author, jobTitle: a.title, worksFor: { '@id': PUBLISHER['@id'] } } : { '@id': PUBLISHER['@id'], '@type': 'GeneralContractor', name: BIZ, url: SITE + '/' },
     publisher: PUBLISHER, isPartOf: { '@type': 'Blog', '@id': SITE + '/blog.html#blog', name: 'Bell & Hammer Blog' },
     ...(p.quick_answer ? { abstract: p.quick_answer } : {}),
