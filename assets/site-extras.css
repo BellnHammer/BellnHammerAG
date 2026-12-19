@@ -189,3 +189,37 @@ font[style] { background: transparent !important; box-shadow: none !important; }
 .bh-next ol { margin: 0; padding-left: 20px; }
 .bh-next li { margin: 4px 0; }
 .bh-next strong { color: #e8e4df; font-weight: 500; }
+
+/* ── Polish pass: small, familiar upgrades (no layout or color changes) ── */
+/* Fine film grain over the dark backgrounds, barely visible, adds depth */
+body::after { content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px; }
+
+/* Hero text settles in on load, one line after another */
+@keyframes bhRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-content > *, .service-hero .container > * { animation: bhRise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-content > :nth-child(2), .service-hero .container > :nth-child(2) { animation-delay: .08s; }
+    .hero-content > :nth-child(3), .service-hero .container > :nth-child(3) { animation-delay: .16s; }
+    .hero-content > :nth-child(4), .service-hero .container > :nth-child(4) { animation-delay: .24s; }
+    .hero-content > :nth-child(5), .service-hero .container > :nth-child(5) { animation-delay: .32s; }
+    .hero-content > :nth-child(n+6), .service-hero .container > :nth-child(n+6) { animation-delay: .4s; }
+}
+
+/* Cursor spotlight on cards (added by site-extras.js on mouse/trackpad devices) */
+.bh-spot { position: relative; isolation: isolate; }
+.bh-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201,169,110,.085), transparent 45%); }
+.bh-glow::after { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(201,169,110,.5), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.bh-spot:hover > .bh-glow { opacity: 1; }
+
+/* Light sheen across the main rust buttons on hover */
+.btn-rust { position: relative; overflow: hidden; }
+.btn-rust::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-20deg); transition: left .7s ease; }
+.btn-rust:hover::after { left: 130%; }
+@media (prefers-reduced-motion: reduce) { .btn-rust::after { display: none; } .bh-glow { transition: none; } }

@@ -141,6 +141,24 @@
         cards.forEach(function (c) { io.observe(c); });
     }
 
+    // ── Cursor spotlight on cards: a soft gold light follows the pointer (mouse/trackpad only) ──
+    function spotlights() {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        document.querySelectorAll('.service-card, .review-card, .tier').forEach(function (c) {
+            if (c.querySelector('.bh-glow')) return;
+            c.classList.add('bh-spot');
+            var g = document.createElement('span');
+            g.className = 'bh-glow';
+            g.setAttribute('aria-hidden', 'true');
+            c.insertBefore(g, c.firstChild);
+            c.addEventListener('pointermove', function (e) {
+                var r = c.getBoundingClientRect();
+                c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
+    }
+
     // ── Español: Google's page translator, remembered across pages by its own googtrans cookie ──
     function isSpanish() { return /(^|;\s*)googtrans=\/en\/es/.test(document.cookie); }
 
