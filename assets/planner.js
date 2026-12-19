@@ -58,15 +58,15 @@
             '<div class="pl-field"><span>Finish Level</span><div class="pl-tiers" role="radiogroup">' +
             TIERS.map(function (t, i) { return '<button type="button" role="radio" data-t="' + i + '"' + (i === 1 ? ' class="on" aria-checked="true"' : ' aria-checked="false"') + '>' + t + '</button>'; }).join('') +
             '</div></div>' +
-            '<div class="pl-out"><span>Starting Ballpark</span><strong id="plOut">\u2014</strong><small id="plPer"></small></div>' +
+            '<div class="pl-out"><span>Starting Ballpark</span><strong id="plOut">\u00a0</strong><small id="plPer"></small></div>' +
             '<p class="pl-note"><strong>Starting point, not a quote.</strong> These ranges sit at the lower end of typical Kitsap County pricing so you have a place to start. Your actual price comes from a free, written estimate after we see the space, and it can be higher depending on site conditions, structural or water damage, material selections, permits, engineering and access. Appliances, fixtures and owner-selected materials are not included. Nothing here is an offer or a bid.</p>' +
             '<a href="#quote-form" class="btn btn-rust pl-cta">Request a Detailed Estimate</a></div>'));
         var type = est.querySelector('#plType'), size = est.querySelector('#plSize'), range = est.querySelector('#plRange'),
             unit = est.querySelector('#plUnit'), out = est.querySelector('#plOut'), per = est.querySelector('#plPer'), tier = 1;
         var calc = function () {
             var c = COST[type.value], n = Math.max(0, +size.value || 0), r = c.tiers[tier];
-            out.textContent = n ? money(n * r[0]) + ' \u2013 ' + money(n * r[1]) : '\u2014';
-            per.textContent = TIERS[tier] + ' \u00b7 ' + '$' + r[0].toLocaleString() + '\u2013$' + r[1].toLocaleString() + ' per ' + c.unit.replace(/^sq ft of .*/, 'sq ft').replace(/^linear ft.*/, 'linear ft').replace(/^windows$/, 'window');
+            out.textContent = n ? money(n * r[0]) + ' to ' + money(n * r[1]) : '\u00a0';
+            per.textContent = TIERS[tier] + ' \u00b7 ' + '$' + r[0].toLocaleString() + ' to $' + r[1].toLocaleString() + ' per ' + c.unit.replace(/^sq ft of .*/, 'sq ft').replace(/^linear ft.*/, 'linear ft').replace(/^windows$/, 'window');
         };
         var setType = function () {
             var c = COST[type.value];
@@ -102,18 +102,18 @@
     if (tl) {
         tl.appendChild(el('<div class="pl-card"><label class="pl-field"><span>Project</span><select id="tlType">' + opts(TIMELINE) + '</select></label>' +
             '<div class="tl-total"><span>Typical Duration</span><strong id="tlTotal"></strong></div><div class="tl-chart" id="tlChart"></div>' +
-            '<p class="pl-note">Durations are typical working time once work starts. Permit review, custom-order materials and weather can extend the schedule \u2014 your written estimate includes a project-specific timeline.</p></div>'));
+            '<p class="pl-note">Durations are typical working time once work starts. Permit review, custom-order materials and weather can extend the schedule. Your written estimate includes a project-specific timeline.</p></div>'));
         var tt = tl.querySelector('#tlType'), chart = tl.querySelector('#tlChart'), total = tl.querySelector('#tlTotal');
         var draw = function () {
             var p = TIMELINE[tt.value], lo = 0, hi = 0, start = 0;
             p.phases.forEach(function (ph) { lo += ph[1]; hi += ph[2]; });
             var span = p.phases.reduce(function (s, ph) { return s + (ph[1] + ph[2]) / 2; }, 0);
             var fmt = function (a, b) {
-                if (p.unit === 'weeks') return a === b ? a + ' wk' : a + '\u2013' + b + ' wks';
-                return a === b ? a + (a === 1 ? ' day' : ' days') : a + '\u2013' + b + ' days';
+                if (p.unit === 'weeks') return a === b ? a + ' wk' : a + ' to ' + b + ' wks';
+                return a === b ? a + (a === 1 ? ' day' : ' days') : a + ' to ' + b + ' days';
             };
-            total.textContent = p.unit === 'weeks' ? Math.round(lo / 4.3) + '\u2013' + Math.round(hi / 4.3) + ' months' :
-                (hi >= 10 ? Math.max(1, Math.round(lo / 5)) + '\u2013' + Math.round(hi / 5) + ' weeks' : fmt(lo, hi));
+            total.textContent = p.unit === 'weeks' ? Math.round(lo / 4.3) + ' to ' + Math.round(hi / 4.3) + ' months' :
+                (hi >= 10 ? Math.max(1, Math.round(lo / 5)) + ' to ' + Math.round(hi / 5) + ' weeks' : fmt(lo, hi));
             chart.innerHTML = p.phases.map(function (ph, i) {
                 var mid = (ph[1] + ph[2]) / 2, left = start / span * 100, w = mid / span * 100;
                 start += mid;
