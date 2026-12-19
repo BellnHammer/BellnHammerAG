@@ -1,0 +1,20 @@
+<!-- ════════════════════════════════════════════ -->
+<!-- BEFORE & AFTER (EXPERIMENT): stud-width strips flip from framing to finished as you scroll. Preview only, injected by scripts/build-blog.mjs -->
+<!-- ════════════════════════════════════════════ -->
+<section class="bx" id="work" data-mode="loading" aria-labelledby="bx-title">
+    <script>/* static layout for reduced motion, before first paint */
+    (function (s) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setAttribute('data-mode', 'static'); })(document.currentScript.parentNode);</script>
+    <div class="bx-stage">
+        <div class="container bx-wrap">
+            <h2 class="bx-words" id="bx-title"><span class="bx-w1">Framed.</span> <span class="bx-w2">Finished.</span></h2>
+            <div class="bx-view">
+                <div class="bx-card" role="group" aria-label="The same waterfront studio, framed and finished. Drag across the photo to compare.">
+                    <img class="bx-img bx-before" src="assets/before-after/studio-before.jpg" width="1400" height="1120" alt="Studio during construction: open wall framing, plywood sheathing and rafters with a rough opening looking out to the water" decoding="async">
+                    <img class="bx-img bx-after" src="assets/before-after/studio-after.jpg" width="1400" height="1120" alt="The same studio finished by Bell &amp; Hammer: clerestory windows, glass French doors, large windows facing the water and a wood plank ceiling" decoding="async">
+                    <div class="bx-strips" aria-hidden="true"></div>
+                    <div class="bx-glare" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

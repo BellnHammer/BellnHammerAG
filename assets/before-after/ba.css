@@ -1,0 +1,48 @@
+/* Before & After (experiment): stud-width strips flip from framing to finished. Scoped to .bx */
+.bx { position: relative; background: radial-gradient(ellipse 60% 60% at 50% 58%, #1f1b17 0%, #111 55%, #0a0a0a 100%); color: var(--cream); --r: 0; --rx: 10deg; --ry: 0deg; }
+.bx[data-mode="loading"], .bx[data-mode="3d"] { height: 250vh; }
+.bx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.bx-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 30px; padding-top: 70px; }
+
+/* "Framed. Finished." the active word lights up */
+.bx-words { font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: .92; letter-spacing: 1px; text-align: center; margin: 0; color: var(--cream); white-space: nowrap; }
+.bx-words span { display: inline-block; transition: color .5s ease; }
+.bx-w1 { opacity: calc(1 - var(--r) * .72); }
+.bx-w2 { opacity: calc(.28 + var(--r) * .72); }
+.bx.is-done .bx-w2 { color: var(--rust); }
+
+/* The photo card, in 3D */
+.bx-view { width: min(100%, 920px, calc((100svh - 250px) * 1.25)); perspective: 1600px; perspective-origin: 50% 35%; }
+.bx-card { position: relative; aspect-ratio: 5 / 4; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry));
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bx-card::before { content: ''; position: absolute; inset: 6% 4% -4%; background: rgba(0,0,0,.75); filter: blur(34px); transform: translateZ(-60px); }
+.bx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.bx-before { opacity: 0; }
+.bx[data-mode="3d"] .bx-img { opacity: 0; }
+
+.bx-strips { position: absolute; inset: 0; transform-style: preserve-3d; }
+.bx-strip { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; will-change: transform; }
+.bx-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
+.bx-face::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; }
+.bx-face.is-back { transform: rotateY(180deg); }
+/* thin edge so a turning strip reads as a solid board */
+.bx-edge { position: absolute; top: 0; bottom: 0; width: 14px; left: 50%; margin-left: -7px; background: linear-gradient(90deg, #6f4b31, #a77a52 50%, #6f4b31); transform: rotateY(90deg); }
+.bx-glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; transform: translateZ(1px);
+    background: linear-gradient(calc(110deg + var(--ry) * 3), rgba(255,255,255,0) 32%, rgba(255,240,220,.22) 50%, rgba(255,255,255,0) 68%); }
+
+/* Static (reduced motion): side by side */
+.bx[data-mode="static"] .bx-stage { position: static; height: auto; padding: 110px 0 90px; }
+.bx[data-mode="static"] .bx-w1, .bx[data-mode="static"] .bx-w2 { opacity: 1; }
+.bx[data-mode="static"] .bx-w2 { color: var(--rust); }
+.bx[data-mode="static"] .bx-view { width: 100%; perspective: none; }
+.bx[data-mode="static"] .bx-card { aspect-ratio: auto; transform: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; cursor: default; }
+.bx[data-mode="static"] .bx-card::before, .bx[data-mode="static"] .bx-strips, .bx[data-mode="static"] .bx-glare { display: none; }
+.bx[data-mode="static"] .bx-img { position: relative; opacity: 1; aspect-ratio: 5 / 4; height: auto; }
+
+@media (max-width: 899px) {
+    .bx[data-mode="loading"], .bx[data-mode="3d"] { height: 220vh; }
+    .bx-wrap { gap: 22px; }
+    .bx-words { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+    .bx-view { width: min(94vw, calc((100svh - 220px) * 1.25)); }
+    .bx[data-mode="static"] .bx-card { grid-template-columns: 1fr; }
+}

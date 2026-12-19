@@ -1,0 +1,93 @@
+<!-- ════════════════════════════════════════════ -->
+<!-- HERO (EXPERIMENT) — "House of Possibilities" -->
+<!-- Preview only. Injected by scripts/build-blog.mjs into house-preview.html; the live homepage is untouched. -->
+<!-- ════════════════════════════════════════════ -->
+<header class="hh" id="hh" data-mode="loading">
+    <script>/* choose 3D or the static alternative before first paint */
+    (function (h) {
+        var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth >= 900;
+        if (ok) { try { var c = document.createElement('canvas'); ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) { ok = false; } }
+        h.setAttribute('data-mode', ok ? 'loading' : 'static');
+    })(document.currentScript.parentNode);</script>
+    <div class="hh-stage">
+        <a class="hh-skip" href="#after-hero">Skip animation</a>
+        <div class="hh-visual" aria-hidden="true">
+            <img class="hh-poster" src="assets/house-hero/stills/poster.jpg" alt="" fetchpriority="high">
+            <canvas class="hh-canvas" tabindex="-1"></canvas>
+            <div class="hh-labels"></div>
+        </div>
+        <div class="hh-progress" aria-hidden="true"><span></span></div>
+
+        <div class="container hh-copy">
+            <section class="hh-panel is-active" data-ch="0" aria-labelledby="hh-t0">
+                <div class="tag">One home. A team for every stage.</div>
+                <h1 class="hh-title" id="hh-t0">Your home. <em>More possibilities.</em></h1>
+                <p class="hh-sub">Remodels, additions, repairs, and finishing touches, built around the way you live.</p>
+                <div class="hh-actions">
+                    <a href="#contact" class="btn btn-rust">Request an Estimate</a>
+                    <a href="#services" class="btn btn-ghost">Explore Our Services</a>
+                </div>
+                <p class="hh-trust">Residential construction &amp; remodeling in Kitsap County, WA &middot; Licensed, bonded &amp; insured &middot; <a href="tel:3607100409">(360) 710-0409</a></p>
+                <p class="hh-cue" aria-hidden="true">Scroll to explore the possibilities <span>&darr;</span></p>
+                <figure class="hh-still"><img src="assets/house-hero/stills/overview.jpg" alt="Illustrated Pacific Northwest home with a covered entry, deck and side addition" loading="lazy" width="1200" height="860"><figcaption>Interactive illustration of our services.</figcaption></figure>
+            </section>
+
+            <section class="hh-panel" data-ch="1" aria-labelledby="hh-t1">
+                <div class="tag">Exterior</div>
+                <h2 class="hh-h2" id="hh-t1">Protect what matters.</h2>
+                <p class="hh-sub">Roofing, siding, windows, and doors built for Pacific Northwest living.</p>
+                <ul class="hh-links">
+                    <li><a href="services/roofing-siding.html">Roofing &amp; Siding</a></li>
+                    <li><a href="services/windows-doors.html">Windows &amp; Doors</a></li>
+                </ul>
+                <figure class="hh-still"><img src="assets/house-hero/stills/exterior.jpg" alt="The illustrated home with its metal roofing, underlayment and sheathing lifted apart, siding boards peeling away and window frames highlighted" loading="lazy" width="1200" height="860"></figure>
+            </section>
+
+            <section class="hh-panel" data-ch="2" aria-labelledby="hh-t2">
+                <div class="tag">Interior</div>
+                <h2 class="hh-h2" id="hh-t2">Make everyday spaces work better.</h2>
+                <p class="hh-sub">Kitchens, bathrooms, flooring, tile, drywall, and paint.</p>
+                <ul class="hh-links">
+                    <li><a href="services/kitchen-remodels.html">Kitchen Remodels</a></li>
+                    <li><a href="services/bathroom-remodels.html">Bathroom Remodels</a></li>
+                    <li><a href="services/flooring-tile.html">Flooring &amp; Tile</a></li>
+                    <li><a href="services/drywall-paint.html">Drywall, Texture &amp; Paint</a></li>
+                </ul>
+                <figure class="hh-still"><img src="assets/house-hero/stills/interior.jpg" alt="Cutaway of the illustrated home showing a kitchen with an island downstairs and a tiled bathroom upstairs" loading="lazy" width="1200" height="860"></figure>
+            </section>
+
+            <section class="hh-panel" data-ch="3" aria-labelledby="hh-t3">
+                <div class="tag">Expand</div>
+                <h2 class="hh-h2" id="hh-t3">More room. More ways to enjoy home.</h2>
+                <p class="hh-sub">Additions, ADUs, decks, fences, and thoughtful repairs.</p>
+                <ul class="hh-links">
+                    <li><a href="services/home-additions-adus.html">Additions &amp; ADUs</a></li>
+                    <li><a href="services/decks-fences.html">Decks &amp; Fences</a></li>
+                    <li><a href="services/repairs-restoration.html">Repairs &amp; Restoration</a></li>
+                </ul>
+                <figure class="hh-still"><img src="assets/house-hero/stills/expand.jpg" alt="The illustrated home with its side addition stepped out, deck boards being laid over the joists and one wall section opened to its studs" loading="lazy" width="1200" height="860"></figure>
+            </section>
+
+            <section class="hh-panel" data-ch="4" aria-labelledby="hh-t4">
+                <div class="tag">Your Project</div>
+                <h2 class="hh-h2" id="hh-t4">Let&rsquo;s build your next chapter.</h2>
+                <div class="hh-actions">
+                    <a href="#contact" class="btn btn-rust">Tell Us About Your Project</a>
+                    <a href="tel:3607100409" class="btn btn-ghost">(360) 710-0409</a>
+                </div>
+            </section>
+        </div>
+
+        <nav class="hh-chapters" aria-label="House tour chapters">
+            <ol>
+                <li><button type="button" data-go="0" aria-label="Chapter 1 of 5: Overview"><span>01</span>Overview</button></li>
+                <li><button type="button" data-go="1" aria-label="Chapter 2 of 5: Exterior"><span>02</span>Exterior</button></li>
+                <li><button type="button" data-go="2" aria-label="Chapter 3 of 5: Interior"><span>03</span>Interior</button></li>
+                <li><button type="button" data-go="3" aria-label="Chapter 4 of 5: Expand"><span>04</span>Expand</button></li>
+                <li><button type="button" data-go="4" aria-label="Chapter 5 of 5: Your Project"><span>05</span>Your Project</button></li>
+            </ol>
+        </nav>
+        <p class="hh-caption">Interactive illustration of our services.</p>
+    </div>
+</header>
+<div id="after-hero" tabindex="-1"></div>

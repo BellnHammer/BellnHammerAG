@@ -331,6 +331,39 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 console.log('Site assembled in public/:', fs.readdirSync(OUT).length, 'top-level entries');
 
+// ── 3D hero + before/after (content/house-hero.json). live: true builds them into the homepage (public/bellnhammer.html);
+//    otherwise they go to a noindex preview copy at public/<page>. The source bellnhammer.html stays the plain fallback. ──
+const HH_CFG = path.join(ROOT, 'content/house-hero.json');
+const hhCfg = fs.existsSync(HH_CFG) ? JSON.parse(read('content/house-hero.json')) : { enabled: false };
+if (hhCfg.enabled) {
+  const home = read('bellnhammer.html');
+  const start = home.indexOf('<header class="hero">'), end = home.indexOf('</header>', start);
+  if (start < 0 || end < 0) throw new Error('house-hero preview: could not find the homepage hero');
+  const banner = `<style>@media (max-width:899px){#hh-preview-banner{top:auto !important;bottom:12px;width:max-content;max-width:calc(100% - 24px)}}</style><div id="hh-preview-banner" style="position:fixed;left:50%;transform:translateX(-50%);top:100px;z-index:9999;background:#111;border:1px solid #be7258;color:#e8e4df;font:500 12px/1.4 Inter,sans-serif;padding:9px 14px;letter-spacing:.5px;">` +
+    `Concept preview &middot; not live &nbsp;<a href="/" style="color:#c9a96e;text-decoration:underline;">Compare with the current homepage &rarr;</a></div>`;
+  const page = home.slice(0, start) + read('assets/house-hero/hero.html') + home.slice(end + '</header>'.length)
+    .replace(/\n<div class="divider"><\/div>/, '\n')
+    .replace('</body>', `${hhCfg.live ? '' : banner + '\n'}<script type="module" src="assets/house-hero/hero.js"></script>\n</body>`);
+  // Transformation reveal replaces the old before/after slider
+  const baStart = page.indexOf('<section class="section ba" id="work">'), baEnd = page.indexOf('</section>', baStart);
+  if (baStart < 0 || baEnd < 0) throw new Error('house-hero preview: could not find the before/after section');
+  const withBa = page.slice(0, baStart) + read('assets/before-after/ba.html') + page.slice(baEnd + '</section>'.length);
+  const styles = '<link rel="stylesheet" href="assets/house-hero/hero.css">\n<link rel="stylesheet" href="assets/before-after/ba.css">\n</head>';
+  let out = withBa.replace('</body>', '<script type="module" src="assets/before-after/ba.js"></script>\n</body>');
+  if (hhCfg.live) {
+    fs.writeFileSync(path.join(OUT, 'bellnhammer.html'), out.replace('</head>', styles));
+    console.log('House-hero live: built into public/bellnhammer.html');
+  } else {
+    out = out.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n' + styles)
+      .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://www.bellnhammer.com/">');
+    fs.writeFileSync(path.join(OUT, hhCfg.page), out);
+    console.log('House-hero preview written: public/' + hhCfg.page);
+  }
+} else {
+  fs.rmSync(path.join(OUT, 'assets/house-hero'), { recursive: true, force: true });
+  fs.rmSync(path.join(OUT, 'assets/before-after'), { recursive: true, force: true });
+}
+
 // ── Tell Bing/IndexNow (feeds Copilot and ChatGPT search) about the blog on production deploys ──
 if (process.env.VERCEL_ENV === 'production') {
   try {
