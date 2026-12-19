@@ -101,7 +101,8 @@ collections:
         required: false
         hint: "Adds a link at the bottom of the post to the matching service page."
         options:
-          - { label: "Kitchen & Bath Remodels", value: services/kitchen-bath-remodels.html }
+          - { label: "Kitchen Remodels", value: services/kitchen-remodels.html }
+          - { label: "Bathroom Remodels", value: services/bathroom-remodels.html }
           - { label: "Home Additions & ADUs", value: services/home-additions-adus.html }
           - { label: "Roofing & Siding", value: services/roofing-siding.html }
           - { label: "Windows & Doors", value: services/windows-doors.html }

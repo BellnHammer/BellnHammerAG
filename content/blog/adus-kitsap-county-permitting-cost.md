@@ -102,7 +102,7 @@ The homeowners we work with in Kitsap County build ADUs for a few key reasons:
 
 ## Choosing the Right Builder
 
-An ADU is a full construction project. It requires foundation work, framing, roofing, siding, insulation, interior finishing, and coordination with multiple licensed specialists. It's not a shed with plumbing. You need a general contractor who understands residential construction at every level, handles permits, and communicates throughout the process.
+An ADU is a full construction project. It requires foundation work, framing, roofing, siding, insulation, interior finishing, and coordination with multiple licensed specialists. You need a general contractor who understands residential construction at every level, handles permits, and communicates throughout the process.
 
 At Bell & Hammer, we're **licensed, bonded & insured** in Washington and we've built ADUs across Kitsap County. We handle everything from the initial feasibility check through final inspection. One crew, one point of contact, realistic timelines we actually hit.
 

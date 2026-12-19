@@ -4,7 +4,7 @@ Nav: linked from bellnhammer.html main nav ("Rentals")
 Sitemap: listed in sitemap.xml
 Homepage: featured callout link in service area
 Pricing: real rates from master rate table (day / 4hr / weekly / monthly)
-Rental agreement PDF: /rentals/rental-agreement.pdf (still placeholder — drop real PDF into /rentals/ folder)
+Rental agreement: no PDF yet, button asks for a copy by email. To publish one: drop rental-agreement.pdf into /rentals/ and point the agreement-bar button at it.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -220,7 +220,7 @@ Rental agreement PDF: /rentals/rental-agreement.pdf (still placeholder — drop 
 <nav class="nav">
     <div class="nav-inner">
         <a href="/" class="nav-logo"><img src="images/logo.png" alt="Bell & Hammer" style="height:48px;border-radius:6px;"></a>
-        <ul class="nav-links" id="navLinks"><li><a href="/">Home</a></li><li class="has-dd"><a href="/#services" class="dd-toggle">Services<span class="dd-caret">&#9660;</span></a><ul class="dd-menu"><li><a href="services/kitchen-bath-remodels.html">Kitchen &amp; Bath</a></li><li><a href="services/home-additions-adus.html">Additions &amp; ADUs</a></li><li><a href="services/roofing-siding.html">Roofing &amp; Siding</a></li><li><a href="services/windows-doors.html">Windows &amp; Doors</a></li><li><a href="services/decks-fences.html">Decks &amp; Fences</a></li><li><a href="services/repairs-restoration.html">Repairs &amp; Restoration</a></li><li><a href="services/flooring-tile.html">Flooring &amp; Tile</a></li><li><a href="services/drywall-paint.html">Drywall, Texture &amp; Paint</a></li><li><a href="services/landscape-outdoor.html">Landscape &amp; Outdoor</a></li><li class="dd-divider"></li><li><a href="demo-and-hauling.html">Demo &amp; Hauling</a></li></ul></li><li><a href="rentals.html">Rentals</a></li><li><a href="portfolio.html">Our Work</a></li><li><a href="about.html">About</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/d39802b2-7d77-40f0-a155-36e7188d511d/login/new?source=share_login" target="_blank">Client Portal</a></li></ul><a href="commercial.html" class="nav-pro">Commercial</a><a href="#reserve" class="nav-cta">Reserve Now</a>
+        <ul class="nav-links" id="navLinks"><li><a href="/">Home</a></li><li class="has-dd"><a href="/#services" class="dd-toggle">Services<span class="dd-caret">&#9660;</span></a><ul class="dd-menu"><li><a href="services/kitchen-remodels.html">Kitchen Remodels</a></li><li><a href="services/bathroom-remodels.html">Bathroom Remodels</a></li><li><a href="services/home-additions-adus.html">Additions &amp; ADUs</a></li><li><a href="services/roofing-siding.html">Roofing &amp; Siding</a></li><li><a href="services/windows-doors.html">Windows &amp; Doors</a></li><li><a href="services/decks-fences.html">Decks &amp; Fences</a></li><li><a href="services/repairs-restoration.html">Repairs &amp; Restoration</a></li><li><a href="services/flooring-tile.html">Flooring &amp; Tile</a></li><li><a href="services/drywall-paint.html">Drywall, Texture &amp; Paint</a></li><li><a href="services/landscape-outdoor.html">Landscape &amp; Outdoor</a></li><li class="dd-divider"></li><li><a href="demo-and-hauling.html">Demo &amp; Hauling</a></li></ul></li><li><a href="rentals.html">Rentals</a></li><li><a href="portfolio.html">Our Work</a></li><li><a href="about.html">About</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/d39802b2-7d77-40f0-a155-36e7188d511d/login/new?source=share_login" target="_blank">Client Portal</a></li></ul><a href="commercial.html" class="nav-pro">Commercial</a><a href="#reserve" class="nav-cta">Reserve Now</a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
 </nav>
@@ -644,7 +644,7 @@ Rental agreement PDF: /rentals/rental-agreement.pdf (still placeholder — drop 
                     <li><strong>Valid ID:</strong> driver's license or state ID required at pickup.</li>
                     <li><strong>Security hold:</strong> credit card hold or deposit — released when equipment returns clean and undamaged.</li>
                     <li><strong>Age:</strong> 18+ to sign the rental agreement. Some heavy equipment may require 21+.</li>
-                    <li><strong>Rental agreement:</strong> signed at pickup (or in advance — download below).</li>
+                    <li><strong>Rental agreement:</strong> signed at pickup (ask for a copy in advance below).</li>
                 </ul>
             </div>
             <div class="terms-card">
@@ -683,9 +683,9 @@ Rental agreement PDF: /rentals/rental-agreement.pdf (still placeholder — drop 
             <div class="agreement-icon">&#128196;</div>
             <div>
                 <h3>Rental Agreement</h3>
-                <p>Download and review our full rental agreement before pickup. Signed copy required at time of rental.</p>
+                <p>You&rsquo;ll review and sign our rental agreement at pickup. Want to read it first? Ask and we&rsquo;ll send you a copy.</p>
             </div>
-            <a href="rentals/rental-agreement.pdf" class="btn btn-rust btn-sm" target="_blank" download>Download PDF</a>
+            <a href="mailto:admin@bellnhammer.biz?subject=Rental%20agreement%20copy" class="btn btn-rust btn-sm">Request a Copy</a>
         </div>
 
         <p style="color:var(--dim); font-size:0.75rem; line-height:1.7; margin-top:32px; max-width:800px; font-weight:300;"><strong style="color:var(--mid);">Disclaimer:</strong> All equipment is rented "as-is" with the understanding that the renter has been shown proper operation. Renter is responsible for safe use, appropriate PPE (eye protection, gloves, hearing protection, etc. — not included unless specified), and compliance with local regulations. Bell &amp; Hammer is not liable for property damage or personal injury resulting from use of rented equipment. Some equipment may not be appropriate for all applications — ask us if you're unsure. Pricing and availability subject to change; final rental cost confirmed at reservation.</p>

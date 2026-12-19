@@ -46,7 +46,7 @@ const AUTHORS = {
   'Bell & Hammer Team': { type: 'Organization', title: 'Licensed General Contractor, Kitsap County WA', mono: 'BH' },
 };
 const SERVICES = {
-  'services/kitchen-bath-remodels.html': 'Kitchen & Bath Remodels', 'services/home-additions-adus.html': 'Home Additions & ADUs',
+  'services/kitchen-remodels.html': 'Kitchen Remodels', 'services/bathroom-remodels.html': 'Bathroom Remodels', 'services/home-additions-adus.html': 'Home Additions & ADUs',
   'services/roofing-siding.html': 'Roofing & Siding', 'services/windows-doors.html': 'Windows & Doors',
   'services/decks-fences.html': 'Decks & Fences', 'services/repairs-restoration.html': 'Repairs & Restoration',
   'services/flooring-tile.html': 'Flooring & Tile', 'services/drywall-paint.html': 'Drywall, Texture & Paint',

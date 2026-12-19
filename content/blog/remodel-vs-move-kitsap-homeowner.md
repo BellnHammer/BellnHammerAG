@@ -7,7 +7,7 @@ author: "Bell & Hammer Team"
 category: "Permits & Planning"
 subcategory: "Remodel or Move"
 label: "Homeowner Guide"
-service: "services/kitchen-bath-remodels.html"
+service: "services/kitchen-remodels.html"
 cta_heading: "Wondering What's Possible?"
 cta_text: "We'll walk your home, listen to what's not working, and give you a straight answer on what it would take to fix it. No obligation, no sales pitch."
 takeaways: []
@@ -54,7 +54,7 @@ This is the factor that most tips the scale toward remodeling. If you're in a ne
 
 ### The Improvements You Need Are Within Scope
 
-A kitchen remodel ($30,000-$60,000), a bathroom upgrade ($15,000-$35,000), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000) — these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
+A kitchen remodel (roughly $22,000-$40,000 at mid-range finishes), a bathroom upgrade ($8,000-$40,000 depending on finish level), adding a bedroom through an addition ($80,000-$150,000), or building an ADU ($150,000-$350,000) — these are all achievable projects that cost less than the transaction costs of moving, while directly addressing the problems that are making you consider leaving.
 
 ### You Have Equity to Work With
 

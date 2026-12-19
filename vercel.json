@@ -137,6 +137,11 @@
       "permanent": true
     },
     {
+      "source": "/services/kitchen-bath-remodels.html",
+      "destination": "/services/kitchen-remodels.html",
+      "permanent": true
+    },
+    {
       "source": "/stingray",
       "destination": "/calculator?utm_source=google&utm_medium=cpc&utm_campaign=operation-stingray",
       "permanent": false
