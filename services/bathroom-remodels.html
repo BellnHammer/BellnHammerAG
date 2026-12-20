@@ -52,6 +52,15 @@
         .footer-col p { color: var(--dim); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; } .footer-col a { display: block; color: var(--mid); font-size: 0.85rem; margin-bottom: 10px; transition: color 0.3s; font-weight: 300; } .footer-col a:hover { color: var(--cream); }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,0.03); padding: 20px 0; text-align: center; font-size: 0.7rem; color: var(--dim); letter-spacing: 1px; }
         @media (max-width: 900px) { .nav-links, .nav-cta { display: none; } .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10,10,10,0.98); padding: 100px 32px 32px; gap: 24px; z-index: 55; } .nav-links.open a { font-size: 1.2rem; color: var(--cream); } .nav-toggle { display: block; } .service-grid { grid-template-columns: 1fr; gap: 40px; } .footer-inner { grid-template-columns: 1fr; gap: 32px; } }
+            .svc-photos { padding: 0 0 72px; }
+        .svc-photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 24px; }
+        .svc-photos-grid figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #151413; }
+        .svc-photos-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 4s ease; }
+        .svc-photos-grid figure:hover img { transform: scale(1.05); }
+        .svc-photos-more { display: inline-block; margin-top: 18px; font-size: .72rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rust); }
+        .svc-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 24px 28px; border: 1px solid rgba(190,114,88,.35); background: rgba(190,114,88,.06); }
+        .svc-callout p { margin: 0; color: var(--cream); }
+        @media (max-width: 700px) { .svc-photos-grid { grid-template-columns: 1fr; } }
     </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087596761"></script>
@@ -165,6 +174,7 @@
 .svc-cross { margin-top: 40px; padding: 24px 28px; border-left: 2px solid var(--rust); background: var(--dark3); max-width: 720px; color: var(--mid); font-weight: 300; }
 @media (max-width: 900px) { .tier-grid { grid-template-columns: 1fr; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Bathroom Remodels", "serviceType": "Bathroom Remodels", "url": "https://www.bellnhammer.com/services/bathroom-remodels.html", "description": "Bathroom remodeling in Kitsap County, WA: custom tile showers, tub-to-shower conversions, vanities and accessible upgrades. Licensed, bonded & insured. Serving Bremerton, Silverdale, Poulsbo.", "provider": {"@type": "GeneralContractor", "name": "Bell & Hammer", "url": "https://www.bellnhammer.com/", "telephone": "+1-360-710-0409"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Kitsap County, WA"}], "image": "https://www.bellnhammer.com/images/portfolio/bath-shower-marble-curb.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bellnhammer.com/"}, {"@type": "ListItem", "position": 2, "name": "Bathroom Remodels", "item": "https://www.bellnhammer.com/services/bathroom-remodels.html"}]}]}</script>
 </head>
 <body>
 <nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo"><img src="../images/logo.png" alt="Bell & Hammer" style="height:48px;border-radius:6px;" fetchpriority="high"></a><ul class="nav-links" id="navLinks"><li><a href="/">Home</a></li><li class="has-dd"><a href="/#services" class="dd-toggle">Services<span class="dd-caret">&#9660;</span></a><ul class="dd-menu"><li><a href="../services/bathroom-remodels.html">Kitchen &amp; Bath</a></li><li><a href="../services/home-additions-adus.html">Additions &amp; ADUs</a></li><li><a href="../services/roofing-siding.html">Roofing &amp; Siding</a></li><li><a href="../services/windows-doors.html">Windows &amp; Doors</a></li><li><a href="../services/decks-fences.html">Decks &amp; Fences</a></li><li><a href="../services/repairs-restoration.html">Repairs &amp; Restoration</a></li><li><a href="../services/flooring-tile.html">Flooring &amp; Tile</a></li><li><a href="../services/drywall-paint.html">Drywall, Texture &amp; Paint</a></li><li><a href="../services/landscape-outdoor.html">Landscape &amp; Outdoor</a></li><li class="dd-divider"></li><li><a href="../demo-and-hauling.html">Demo &amp; Hauling</a></li></ul></li><li><a href="../rentals.html">Rentals</a></li><li><a href="../portfolio.html">Our Work</a></li><li><a href="../about.html">About</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../blog.html">Blog</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/d39802b2-7d77-40f0-a155-36e7188d511d/login/new?source=share_login" target="_blank">Client Portal</a></li></ul><a href="../commercial.html" class="nav-pro">Commercial</a><a href="/#contact" class="nav-cta">Get Estimate</a><button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button></div></nav>
@@ -189,6 +199,13 @@
             <li>Fully licensed, bonded &amp; insured in Washington</li><li>All permits pulled &amp; managed by us</li><li>Daily communication updates</li><li>Realistic timelines we actually hit</li><li>Clean job sites, respectful crews</li><li>Written change orders before any scope change</li><li>Trusted network of trade partners</li><li>24-month workmanship warranty</li><li><a href="https://clienthub.getjobber.com/client_hubs/d39802b2-7d77-40f0-a155-36e7188d511d/login/new?source=share_login" target="_blank" style="color:var(--rust);">Client Hub</a> portal to track your project</li>
         </ul></div>
     </div>
+</div></section>
+
+<section class="svc-photos"><div class="container">
+    <div class="tag">Recent Work</div>
+    <div class="svc-photos-grid"><figure><img src="../images/portfolio/bath-shower-marble-curb.webp" alt="Walk-in shower with marble-look tile, by Bell &amp; Hammer" loading="lazy" decoding="async"></figure><figure><img src="../images/portfolio/bath-shower-black-frame.webp" alt="Tiled shower with a black-framed glass door, by Bell &amp; Hammer" loading="lazy" decoding="async"></figure><figure><img src="../images/portfolio/bath-vanity-mosaic.webp" srcset="../images/portfolio/bath-vanity-mosaic-800.webp 800w, ../images/portfolio/bath-vanity-mosaic.webp 1600w" sizes="(max-width: 700px) 100vw, 380px" alt="Vanity wall with a mosaic tile accent, by Bell &amp; Hammer" loading="lazy" decoding="async"></figure></div>
+    <a class="svc-photos-more" href="../portfolio.html">See the full portfolio &rarr;</a>
+    <div class="svc-callout"><p><strong>Planning a bathroom?</strong> Compare showers, floors &amp; counters side by side.</p><a href="../bathroom-remodel.html" class="btn btn-rust">Explore Bathroom Remodels &rarr;</a></div>
 </div></section>
 
 <section class="svc-split"><div class="container">
