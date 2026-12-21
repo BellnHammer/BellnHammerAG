@@ -1,18 +1,19 @@
 <!-- ════════════════════════════════════════════ -->
-<!-- HERO (EXPERIMENT) — "House of Possibilities" -->
-<!-- Preview only. Injected by scripts/build-blog.mjs into house-preview.html; the live homepage is untouched. -->
+<!-- HERO: "House of Possibilities" (3D) -->
+<!-- Injected into the homepage by scripts/build-blog.mjs (content/house-hero.json). Phones, low-memory devices and reduced motion get the stills. -->
 <!-- ════════════════════════════════════════════ -->
 <header class="hh" id="hh" data-mode="loading">
     <script>/* choose 3D or the static alternative before first paint */
     (function (h) {
-        var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth >= 900;
+        var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth >= 900
+            && !(navigator.deviceMemory && navigator.deviceMemory < 4);   /* low-memory devices get the stills, not WebGL */
         if (ok) { try { var c = document.createElement('canvas'); ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) { ok = false; } }
         h.setAttribute('data-mode', ok ? 'loading' : 'static');
     })(document.currentScript.parentNode);</script>
     <div class="hh-stage">
         <a class="hh-skip" href="#after-hero">Skip animation</a>
         <div class="hh-visual" aria-hidden="true">
-            <img class="hh-poster" src="assets/house-hero/stills/poster.jpg" alt="" fetchpriority="high">
+            <img class="hh-poster" src="assets/house-hero/stills/poster.webp" alt="" fetchpriority="high" decoding="async">
             <canvas class="hh-canvas" tabindex="-1"></canvas>
             <div class="hh-labels"></div>
         </div>
@@ -29,7 +30,7 @@
                 </div>
                 <p class="hh-trust">Residential construction &amp; remodeling in Kitsap County, WA &middot; Licensed, bonded &amp; insured &middot; <a href="tel:3607100409">(360) 710-0409</a></p>
                 <p class="hh-cue" aria-hidden="true">Scroll to explore the possibilities <span>&darr;</span></p>
-                <figure class="hh-still"><img src="assets/house-hero/stills/overview.jpg" alt="Illustrated Pacific Northwest home with a covered entry, deck and side addition" loading="lazy" width="1200" height="860"><figcaption>Interactive illustration of our services.</figcaption></figure>
+                <figure class="hh-still"><img src="assets/house-hero/stills/overview.webp" alt="Illustrated Pacific Northwest home with a covered entry, deck and side addition" loading="lazy" width="1200" height="860" decoding="async"><figcaption>Interactive illustration of our services.</figcaption></figure>
             </section>
 
             <section class="hh-panel" data-ch="1" aria-labelledby="hh-t1">
@@ -40,7 +41,7 @@
                     <li><a href="services/roofing-siding.html">Roofing &amp; Siding</a></li>
                     <li><a href="services/windows-doors.html">Windows &amp; Doors</a></li>
                 </ul>
-                <figure class="hh-still"><img src="assets/house-hero/stills/exterior.jpg" alt="The illustrated home with its metal roofing, underlayment and sheathing lifted apart, siding boards peeling away and window frames highlighted" loading="lazy" width="1200" height="860"></figure>
+                <figure class="hh-still"><img src="assets/house-hero/stills/exterior.webp" alt="The illustrated home with its metal roofing, underlayment and sheathing lifted apart, siding boards peeling away and window frames highlighted" loading="lazy" width="1200" height="860" decoding="async"></figure>
             </section>
 
             <section class="hh-panel" data-ch="2" aria-labelledby="hh-t2">
@@ -53,7 +54,7 @@
                     <li><a href="services/flooring-tile.html">Flooring &amp; Tile</a></li>
                     <li><a href="services/drywall-paint.html">Drywall, Texture &amp; Paint</a></li>
                 </ul>
-                <figure class="hh-still"><img src="assets/house-hero/stills/interior.jpg" alt="Cutaway of the illustrated home showing a kitchen with an island downstairs and a tiled bathroom upstairs" loading="lazy" width="1200" height="860"></figure>
+                <figure class="hh-still"><img src="assets/house-hero/stills/interior.webp" alt="Cutaway of the illustrated home showing a kitchen with an island downstairs and a tiled bathroom upstairs" loading="lazy" width="1200" height="860" decoding="async"></figure>
             </section>
 
             <section class="hh-panel" data-ch="3" aria-labelledby="hh-t3">
@@ -65,7 +66,7 @@
                     <li><a href="services/decks-fences.html">Decks &amp; Fences</a></li>
                     <li><a href="services/repairs-restoration.html">Repairs &amp; Restoration</a></li>
                 </ul>
-                <figure class="hh-still"><img src="assets/house-hero/stills/expand.jpg" alt="The illustrated home with its side addition stepped out, deck boards being laid over the joists and one wall section opened to its studs" loading="lazy" width="1200" height="860"></figure>
+                <figure class="hh-still"><img src="assets/house-hero/stills/expand.webp" alt="The illustrated home with its side addition stepped out, deck boards being laid over the joists and one wall section opened to its studs" loading="lazy" width="1200" height="860" decoding="async"></figure>
             </section>
 
             <section class="hh-panel" data-ch="4" aria-labelledby="hh-t4">

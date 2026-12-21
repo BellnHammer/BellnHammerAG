@@ -489,7 +489,7 @@
 <!-- ════════════════════════════════════════════ -->
 <header class="hero">
     <div class="hero-bg">
-        <img src="images/twilight-landscape.png" alt="Residential construction and remodeling in Kitsap County WA by Bell &amp; Hammer" fetchpriority="high">
+        <img src="images/twilight-landscape.webp" alt="Residential construction and remodeling in Kitsap County WA by Bell &amp; Hammer" fetchpriority="high" decoding="async">
         <div class="grain"></div>
     </div>
     <div class="hero-overlay"></div>
@@ -569,7 +569,7 @@
                 <p>Water damage, rot, structural issues, drywall. We diagnose it, scope it, and fix it right.</p>
             </a>
             <a href="demo-and-hauling.html" class="hauling-banner">
-                <img src="images/hauling/hero-dump-action.jpg" alt="Bell & Hammer dump truck in action" loading="lazy">
+                <img src="images/hauling/hero-dump-action.webp" alt="Bell & Hammer dump truck in action" loading="lazy" decoding="async">
                 <div class="hauling-banner-content">
                     <div class="hauling-banner-num">07</div>
                     <div>
@@ -580,7 +580,7 @@
                 <div class="hauling-banner-arrow">VIEW PRICING &rarr;</div>
             </a>
             <a href="rentals.html" class="hauling-banner">
-                <img src="images/rentals/mini-track-loader.jpg" alt="Bell & Hammer equipment rentals: mini track loader and more" loading="lazy">
+                <img src="images/rentals/mini-track-loader.webp" alt="Bell & Hammer equipment rentals: mini track loader and more" loading="lazy" decoding="async">
                 <div class="hauling-banner-content">
                     <div class="hauling-banner-num">08</div>
                     <div>
@@ -609,10 +609,42 @@
 </section>
 
 <!-- ════════════════════════════════════════════ -->
+<!-- BATHROOM REMODELS: one photo + a button into the full bathroom page (/bathroom-remodel) -->
+<!-- ════════════════════════════════════════════ -->
+<section class="bath-band" aria-labelledby="bath-band-t">
+    <style>
+        .bath-band { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); min-height: 440px; background: #0e0d0c; border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+        .bath-band-img { position: relative; overflow: hidden; }
+        .bath-band-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; filter: contrast(1.08) brightness(.9); transition: transform 6s ease; }
+        .bath-band:hover .bath-band-img img { transform: scale(1.04); }
+        .bath-band-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, #0e0d0c); }
+        .bath-band-copy { display: flex; flex-direction: column; justify-content: center; padding: 64px 8vw 64px 56px; }
+        .bath-band-copy h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: .95; color: var(--cream); margin: 10px 0 18px; }
+        .bath-band-copy h2 em { font-style: normal; color: var(--rust); }
+        .bath-band-copy p { color: var(--mid); font-weight: 300; line-height: 1.7; max-width: 440px; margin-bottom: 30px; }
+        .bath-band-copy .btn { align-self: flex-start; }
+        @media (max-width: 899px) {
+            .bath-band { grid-template-columns: 1fr; }
+            .bath-band-img { height: 300px; }
+            .bath-band-img::after { background: linear-gradient(180deg, transparent 50%, #0e0d0c); }
+            .bath-band-copy { padding: 8px 24px 56px; }
+        }
+    </style>
+    <div class="bath-band-img"><img src="images/portfolio/bath-shower-wave-tile.webp" alt="Glass walk-in shower with white wave tile, rain head and a tiled soaking tub, finished by Bell &amp; Hammer" loading="lazy" decoding="async"></div>
+    <div class="bath-band-copy reveal">
+        <div class="tag">Bathroom Remodels</div>
+        <h2 id="bath-band-t">Bathrooms. <em>Reimagined.</em></h2>
+        <p>Walk-in showers, tub conversions, tile, vanities &amp; counters. Compare options, see real before &amp; afters and get a straight price range.</p>
+        <a href="bathroom-remodel.html" class="btn btn-rust">Explore Bathroom Remodels &rarr;</a>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════ -->
 <!-- IMAGE BREAK — cedar fence full width -->
 <!-- ════════════════════════════════════════════ -->
 <div class="img-break">
-    <img src="images/cedar-fence.jpg" alt="Cedar fence installation by Bell & Hammer in Kitsap County, WA" loading="lazy">
+    <img src="images/cedar-fence.webp" alt="Cedar fence installation by Bell & Hammer in Kitsap County, WA" loading="lazy" decoding="async">
     <div class="img-break-caption">Horizontal Cedar &middot; Built to Last</div>
 </div>
 
@@ -631,10 +663,10 @@
     <div class="container" style="max-width:900px;">
         <div class="ba-slider reveal" id="baSlider">
             <div class="ba-before">
-                <img src="images/bathroom-before.jpg" alt="Dated bathroom before remodel, old tile, brass fixtures, oak vanity" loading="lazy">
+                <img src="images/bathroom-before.webp" alt="Dated bathroom before remodel, old tile, brass fixtures, oak vanity" loading="lazy" decoding="async">
             </div>
             <div class="ba-after" id="baAfter" style="width:50%;">
-                <img src="images/bathroom-after-finished.jpg" alt="Finished bathroom after remodel, white vanity, glass shower door, gray tile" loading="lazy">
+                <img src="images/bathroom-after-finished.webp" alt="Finished bathroom after remodel, white vanity, glass shower door, gray tile" loading="lazy" decoding="async">
             </div>
             <div class="ba-handle" id="baHandle" style="left:50%;"></div>
             <div class="ba-label ba-label-before">Before</div>
@@ -647,7 +679,7 @@
 <!-- IMAGE BREAK — crew framing action shot -->
 <!-- ════════════════════════════════════════════ -->
 <div class="img-break">
-    <img src="images/crew-kitchen-remodel.jpg" alt="Bell & Hammer worker framing a wall opening during a kitchen remodel" loading="lazy">
+    <img src="images/crew-kitchen-remodel.webp" alt="Bell & Hammer worker framing a wall opening during a kitchen remodel" loading="lazy" decoding="async">
     <div class="img-break-caption">Our Crew &middot; Hands On &middot; Every Build</div>
 </div>
 
@@ -657,12 +689,12 @@
 <section class="section portfolio">
     <div class="container">
         <div class="tag">Portfolio</div>
-        <h2 style="color:var(--cream); margin-bottom:48px;">Recent Work &amp; Concepts</h2>
+        <h2 style="color:var(--cream); margin-bottom:48px;">Recent Work</h2>
     </div>
     <div class="container" style="max-width:1200px;">
         <div class="portfolio-mosaic reveal">
             <div class="p-item">
-                <img src="images/room-addition.jpg" alt="Waterfront room addition with wood plank ceiling, French doors, and transom windows" loading="lazy">
+                <img src="images/room-addition.webp" alt="Waterfront room addition with wood plank ceiling, French doors, and transom windows" loading="lazy" decoding="async" srcset="images/room-addition-800.webp 800w, images/room-addition.webp 2000w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
                     <h3>Addition Interior</h3>
@@ -670,7 +702,7 @@
                 </div>
             </div>
             <div class="p-item">
-                <img src="images/window-door-install.jpg" alt="Window and door installation on new construction" loading="lazy">
+                <img src="images/window-door-install.webp" alt="Window and door installation on new construction" loading="lazy" decoding="async" srcset="images/window-door-install-800.webp 800w, images/window-door-install.webp 2000w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
                     <h3>Window &amp; Door Installation</h3>
@@ -678,15 +710,7 @@
                 </div>
             </div>
             <div class="p-item">
-                <img src="images/bathroom-finished.jpg" alt="Finished bathroom with marble tile floor and navy vanity" loading="lazy">
-                <div class="p-item-overlay"></div>
-                <div class="p-item-text">
-                    <h3>Bathroom Finish</h3>
-                    <p>Porcelain Tile &middot; Navy Vanity &middot; Quartz</p>
-                </div>
-            </div>
-            <div class="p-item">
-                <img src="images/kitchen-remodel.jpg" alt="Finished kitchen remodel with white cabinets, stove, and hardwood floor" loading="lazy">
+                <img src="images/kitchen-remodel.webp" alt="Finished kitchen remodel with white cabinets, stove, and hardwood floor" loading="lazy" decoding="async">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
                     <h3>Kitchen Remodel</h3>
@@ -694,15 +718,7 @@
                 </div>
             </div>
             <div class="p-item">
-                <img src="images/tile-install.jpg" alt="Tile installation with leveling clips on bathroom wall" loading="lazy">
-                <div class="p-item-overlay"></div>
-                <div class="p-item-text">
-                    <h3>Tile Installation</h3>
-                    <p>Large Format &middot; Leveling &middot; Precision</p>
-                </div>
-            </div>
-            <div class="p-item">
-                <img src="images/wall-framing.jpg" alt="Interior wall framing with laser level and tools" loading="lazy">
+                <img src="images/wall-framing.webp" alt="Interior wall framing with laser level and tools" loading="lazy" decoding="async" srcset="images/wall-framing-800.webp 800w, images/wall-framing.webp 2000w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
                     <h3>Wall Framing</h3>
@@ -710,7 +726,7 @@
                 </div>
             </div>
             <div class="p-item p-wide">
-                <img src="images/floor-refinish.jpg" alt="Hardwood floor refinishing in progress" loading="lazy">
+                <img src="images/floor-refinish.webp" alt="Hardwood floor refinishing in progress" loading="lazy" decoding="async" srcset="images/floor-refinish-800.webp 800w, images/floor-refinish.webp 2000w" sizes="(max-width: 600px) 100vw, 800px">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
                     <h3>Floor Refinishing</h3>
@@ -718,27 +734,11 @@
                 </div>
             </div>
             <div class="p-item p-wide">
-                <img src="images/bathroom-remodel.jpg" alt="Finished bathroom remodel with marble-look tile and navy vanity" loading="lazy">
+                <img src="images/roof-tearoff.webp" alt="Roof tear-off down to the rafters on a Kitsap County home" loading="lazy" decoding="async" srcset="images/roof-tearoff-800.webp 800w, images/roof-tearoff.webp 2000w" sizes="(max-width: 600px) 100vw, 800px">
                 <div class="p-item-overlay"></div>
                 <div class="p-item-text">
-                    <h3>Bathroom Remodel</h3>
-                    <p>Tile &middot; Vanity &middot; Full Finish</p>
-                </div>
-            </div>
-            <div class="p-item">
-                <img src="images/flooring-kitchen.jpg" alt="New hardwood-look flooring with kitchen remodel" loading="lazy">
-                <div class="p-item-overlay"></div>
-                <div class="p-item-text">
-                    <h3>Flooring &amp; Kitchen</h3>
-                    <p>Hardwood Plank &middot; Clean Transitions &middot; Cabinets</p>
-                </div>
-            </div>
-            <div class="p-item">
-                <img src="images/paver-walkway.jpg" alt="Finished paver patio and walkway with gravel border" loading="lazy">
-                <div class="p-item-overlay"></div>
-                <div class="p-item-text">
-                    <h3>Paver Walkway</h3>
-                    <p>Interlocking Pavers &middot; Gravel &middot; Hardscape</p>
+                    <h3>Roof Tear-Off</h3>
+                    <p>Strip &middot; Inspect &middot; Re-Roof</p>
                 </div>
             </div>
         </div>
@@ -755,7 +755,7 @@
     <div class="container">
         <div class="about-grid">
             <div class="about-img reveal">
-                <img src="images/crew-at-work.jpg" alt="Bell & Hammer crew working on exterior siding" loading="lazy">
+                <img src="images/crew-at-work.webp" alt="Bell & Hammer crew working on exterior siding" loading="lazy" decoding="async">
             </div>
             <div class="about-text reveal">
                 <div class="tag">Who We Are</div>
@@ -780,7 +780,7 @@
 <!-- IMAGE BREAK: full width twilight home with deck -->
 <!-- ════════════════════════════════════════════ -->
 <div class="img-break">
-    <img src="images/twilight-deck-home.jpg" alt="Home at twilight with a lit cedar deck, cable railing, pergola dining area and warm light in every window" loading="lazy" style="object-position:center 55%;">
+    <img src="images/twilight-deck-home.webp" alt="Home at twilight with a lit cedar deck, cable railing, pergola dining area and warm light in every window" loading="lazy" style="object-position:center 55%;" decoding="async">
     <div class="img-break-caption">Design &middot; Build &middot; Transform</div>
 </div>
 
@@ -983,7 +983,7 @@
         </div>
     </div>
     <div class="footer-bottom">
-        <p>WA Contractor Lic# BELLHH*754BC &middot; Licensed &middot; Bonded &middot; Insured &middot; &copy; 2026 Bell &amp; Hammer &nbsp;|&nbsp; <a href="terms.html" style="color:var(--dim);">Terms</a> &nbsp;|&nbsp; <a href="privacy.html" style="color:var(--dim);">Privacy</a><!-- HIDDEN-LINK: Bathroom remodel draft page. Remove this <a> tag to remove the hidden link. --> <a href="bathroom-remodel.html" style="color:#111;text-decoration:none;font-size:0.7rem;" aria-hidden="true" tabindex="-1">.</a></p>
+        <p>WA Contractor Lic# BELLHH*754BC &middot; Licensed &middot; Bonded &middot; Insured &middot; &copy; 2026 Bell &amp; Hammer &nbsp;|&nbsp; <a href="terms.html" style="color:var(--dim);">Terms</a> &nbsp;|&nbsp; <a href="privacy.html" style="color:var(--dim);">Privacy</a> &nbsp;|&nbsp; <a href="bathroom-remodel.html" style="color:var(--dim);">Bathroom Remodels</a></p>
     </div>
 </footer>
 
